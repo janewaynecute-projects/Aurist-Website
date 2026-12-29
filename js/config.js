@@ -91,7 +91,7 @@ window.HOSPITAL_CONFIG = {
   // Key trust statistics
   stats: [
     { value: "24/7", label: "Emergency & Trauma Care" },
-    { value: "10", label: "Board-Certified Specialists" },
+    { value: "20+", label: "Board-Certified Specialists" },
     { value: "10", label: "Medical Departments" },
     { value: "15 min", label: "Average ER Triage" },
   ],
