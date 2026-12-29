@@ -296,7 +296,7 @@
               <p class="doctor-card__bio">${escapeHtml(doc.bio)}</p>
               <div class="doctor-card__facts">
                 <div class="doctor-fact">
-                  <strong>Experience</strong>
+                  <strong>Rank / Title</strong>
                   <span>${escapeHtml(doc.experience)}</span>
                 </div>
                 <div class="doctor-fact">
@@ -308,7 +308,7 @@
                   <span>${escapeHtml(doc.languages.join(", "))}</span>
                 </div>
                 <div class="doctor-fact">
-                  <strong>Training</strong>
+                  <strong>Institution</strong>
                   <span>${escapeHtml(doc.education)}</span>
                 </div>
               </div>
