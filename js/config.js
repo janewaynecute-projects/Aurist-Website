@@ -103,7 +103,7 @@ window.HOSPITAL_CONFIG = {
       name: "Emergency & Trauma",
       category: "core",
       categoryLabel: "Core Care",
-      floor: "Ground Floor · North Wing",
+      floor: "Gaa Odota, Ilorin",
       hours: "24/7 Always Open",
       icon: "cross",
       summary:
@@ -115,7 +115,7 @@ window.HOSPITAL_CONFIG = {
       name: "Cardiology & Heart Care",
       category: "specialty",
       categoryLabel: "Specialty",
-      floor: "Floor 3 · East Pavilion",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "heart",
       summary:
@@ -127,7 +127,7 @@ window.HOSPITAL_CONFIG = {
       name: "Internal Medicine",
       category: "core",
       categoryLabel: "Core Care",
-      floor: "Floor 2 · Main Atrium",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "stethoscope",
       summary:
@@ -139,7 +139,7 @@ window.HOSPITAL_CONFIG = {
       name: "Pediatrics",
       category: "core",
       categoryLabel: "Core Care",
-      floor: "Floor 2 · South Garden",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "child",
       summary:
@@ -151,7 +151,7 @@ window.HOSPITAL_CONFIG = {
       name: "Ear, Nose & Throat (ENT)",
       category: "specialty",
       categoryLabel: "Specialty",
-      floor: "Floor 2 · Main Wing",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "stethoscope",
       summary:
@@ -163,7 +163,7 @@ window.HOSPITAL_CONFIG = {
       name: "Women's Health & Maternity",
       category: "specialty",
       categoryLabel: "Specialty",
-      floor: "Floor 5 · Harbor Wing",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "maternity",
       summary:
@@ -175,7 +175,7 @@ window.HOSPITAL_CONFIG = {
       name: "Dental & Oral Care",
       category: "specialty",
       categoryLabel: "Specialty",
-      floor: "Floor 2 · East Wing",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "heart",
       summary:
@@ -187,7 +187,7 @@ window.HOSPITAL_CONFIG = {
       name: "Radiology & Lab Diagnostics",
       category: "diagnostics",
       categoryLabel: "Diagnostics",
-      floor: "Floor 1 · West Wing",
+      floor: "Gaa Odota, Ilorin",
       hours: "Open 24/7",
       icon: "scan",
       summary:
