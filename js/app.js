@@ -318,14 +318,12 @@
   function initDoctors() {
     const grid = document.getElementById("doctorsGrid");
     const filterWrap = document.getElementById("doctorFilters");
-    const instWrap = document.getElementById("institutionFilters");
     const searchInput = document.getElementById("doctorSearch");
     const searchClear = document.getElementById("doctorSearchClear");
     const countEl = document.getElementById("doctorsCount");
     if (!grid || !filterWrap || !searchInput) return;
 
     let activeDept = "all";
-    let activeInst = "all";
     let query = "";
 
     const doctorDeptIds = Array.from(new Set(CONFIG.doctors.map((doc) => doc.departmentId)));
@@ -346,7 +344,6 @@
 
     function resetAll() {
       activeDept = "all";
-      activeInst = "all";
       query = "";
       searchInput.value = "";
       if (searchClear) searchClear.hidden = true;
@@ -355,13 +352,6 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", String(active));
       });
-      if (instWrap) {
-        instWrap.querySelectorAll(".inst-btn").forEach((b) => {
-          const active = b.dataset.instFilter === "all";
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-      }
       render();
     }
 
@@ -369,8 +359,7 @@
       const q = query.trim().toLowerCase();
       const filtered = CONFIG.doctors.filter((doc) => {
         const matchDept = activeDept === "all" || doc.departmentId === activeDept;
-        const matchInst = activeInst === "all" || doc.credentials === activeInst;
-        if (!matchDept || !matchInst) return false;
+        if (!matchDept) return false;
         if (!q) return true;
         const haystack = [
           doc.name,
@@ -391,7 +380,7 @@
         const total = CONFIG.doctors.length;
         countEl.textContent =
           filtered.length === total
-            ? `Showing all ${total} listed specialists (UITH & KWASUTH)`
+            ? `Showing all ${total} listed specialists`
             : `Showing ${filtered.length} of ${total} specialists`;
       }
 
@@ -461,20 +450,6 @@
       });
       render();
     });
-
-    if (instWrap) {
-      instWrap.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-inst-filter]");
-        if (!btn) return;
-        activeInst = btn.dataset.instFilter;
-        instWrap.querySelectorAll(".inst-btn").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        render();
-      });
-    }
 
     searchInput.addEventListener("input", (e) => {
       query = e.target.value;

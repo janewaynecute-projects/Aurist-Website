@@ -926,38 +926,6 @@ button {
   box-shadow: 0 4px 14px rgba(14, 36, 68, 0.22);
 }
 
-.institution-switch {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-tint);
-  border: 1px solid var(--border);
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.inst-btn {
-  min-height: 36px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition: all var(--transition);
-}
-
-.inst-btn:hover {
-  color: var(--navy);
-}
-
-.inst-btn.is-active {
-  background: var(--navy);
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(14, 36, 68, 0.2);
-}
-
 .results-meta {
   font-size: 0.84rem;
   font-weight: 600;
@@ -2785,14 +2753,6 @@ button {
   }
   .filter-pills::-webkit-scrollbar {
     display: none;
-  }
-  .institution-switch {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .inst-btn {
-    flex: 1;
-    text-align: center;
   }
   .search-box {
     max-width: none;
