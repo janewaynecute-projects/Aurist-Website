@@ -4,13 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0e2444" />
-  <title>Aurist Health Care — Multi-Specialty Hospital, ENT &amp; Dental Care</title>
-  <meta name="description" content="Aurist Health Care offers compassionate multi-specialty healthcare, Ear, Nose, Throat &amp; Dental Care, 24/7 emergency services, and direct WhatsApp appointment booking." />
+  <title>Aurist Health Care — Multi-Specialty, ENT &amp; Dental Hospital (24/7)</title>
+  <meta name="description" content="Aurist Health Care at Gaa-Odota, Ilorin, Kwara State offers 24/7 multi-specialty hospital care, Ear, Nose &amp; Throat (ENT), Dental Care, emergency services, and direct WhatsApp booking on 09017574187." />
+
+  <!-- Open Graph & WhatsApp Rich Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Aurist Health Care" />
+  <meta property="og:title" content="Aurist Health Care — 24/7 Multi-Specialty, ENT &amp; Dental Hospital" />
+  <meta property="og:description" content="Compassionate 24/7 hospital care in Gaa-Odota, Ilorin, Kwara State. Book visits or message our care desk directly on WhatsApp: 09017574187." />
+  <meta property="og:url" content="https://janewaynecute-projects.github.io/Aurist-Website/" />
+  <meta property="og:image" content="https://janewaynecute-projects.github.io/Aurist-Website/assets/hero-hospital.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aurist Health Care — 24/7 Multi-Specialty, ENT &amp; Dental Hospital" />
+  <meta name="twitter:description" content="24/7 multi-specialty, ENT &amp; dental care in Gaa-Odota, Ilorin, Kwara State. Emergency &amp; WhatsApp: 09017574187." />
+  <meta name="twitter:image" content="https://janewaynecute-projects.github.io/Aurist-Website/assets/hero-hospital.jpg" />
+
   <link rel="icon" type="image/png" href="assets/aurist-emblem.png" />
+  <link rel="apple-touch-icon" href="assets/aurist-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Structured Data (Schema.org Hospital) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Hospital",
+    "name": "Aurist Health Care",
+    "description": "24/7 Multi-Specialty, Ear, Nose & Throat (ENT), and Dental Care hospital in Gaa-Odota, Ilorin, Kwara State, Nigeria.",
+    "url": "https://janewaynecute-projects.github.io/Aurist-Website/",
+    "image": "https://janewaynecute-projects.github.io/Aurist-Website/assets/hero-hospital.jpg",
+    "logo": "https://janewaynecute-projects.github.io/Aurist-Website/assets/aurist-logo.png",
+    "telephone": "+2349017574187",
+    "email": "ibrahim.m@auristhealthcare.com",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Gaa-Odota",
+      "addressLocality": "Ilorin",
+      "addressRegion": "Kwara State",
+      "addressCountry": "NG"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,7 +83,7 @@
     <div class="container header__inner">
       <a class="brand" href="#top" aria-label="Aurist Health Care home">
         <span class="brand__mark brand__mark--logo">
-          <img class="brand__logo-img" src="assets/aurist-emblem.png" alt="Aurist Health Care logo" />
+          <img class="brand__logo-img" src="assets/aurist-emblem.png" alt="Aurist Health Care logo" width="34" height="34" />
         </span>
         <span class="brand__text">
           <span class="brand__name" data-config="name">Aurist Health Care</span>
@@ -58,7 +95,8 @@
         <a class="nav__link" href="#departments">Departments</a>
         <a class="nav__link" href="#doctors">Doctors</a>
         <a class="nav__link" href="#about">About</a>
-        <a class="nav__link" href="#location">Hours &amp; Location</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <a class="nav__link" href="#location">Location</a>
         <a class="nav__link" href="#contact">Contact</a>
       </nav>
 
@@ -69,7 +107,8 @@
         </button>
         <a class="btn btn--primary btn--sm" href="#appointment">Book Appointment</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -79,14 +118,17 @@
       <div class="container">
         <div class="mobile-drawer__links">
           <a class="mobile-drawer__link" href="#departments">Departments &amp; Services</a>
-          <a class="mobile-drawer__link" href="#doctors">Find a Doctor</a>
-          <a class="mobile-drawer__link" href="#about">About Our Hospital</a>
-          <a class="mobile-drawer__link" href="#location">Emergency, Hours &amp; Location</a>
+          <a class="mobile-drawer__link" href="#doctors">Find a Specialist</a>
+          <a class="mobile-drawer__link" href="#about">About Aurist Health Care</a>
+          <a class="mobile-drawer__link" href="#insurance">HMO &amp; Payment Options</a>
+          <a class="mobile-drawer__link" href="#faq">Patient FAQ</a>
+          <a class="mobile-drawer__link" href="#location">Hours, Map &amp; Location</a>
           <a class="mobile-drawer__link" href="#contact">Send a Message</a>
         </div>
         <div class="mobile-drawer__actions">
           <a class="btn btn--primary btn--block" href="#appointment">Book an Appointment</a>
           <button class="btn btn--whatsapp btn--block" type="button" data-open-wa>Chat on WhatsApp</button>
+          <a class="btn btn--outline btn--block mobile-drawer__emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">Call 24/7 Emergency: <span data-config="emergencyPhone">09017574187</span></a>
         </div>
       </div>
     </div>
@@ -99,13 +141,13 @@
         <div class="hero__content">
           <div class="hero__badge">
             <span class="pulse-dot pulse-dot--green" aria-hidden="true"></span>
-            <span>Trusted Community Care · WhatsApp Desk Online</span>
+            <span>Open 24/7 in Gaa-Odota, Ilorin · WhatsApp Desk Online</span>
           </div>
           <h1 class="hero__title">
             Calm, coordinated care for <em>every stage</em> of life.
           </h1>
           <p class="hero__lead">
-            From 24/7 emergency medicine to specialized clinics, our board-certified teams bring clinical excellence together with human warmth. Book visits or ask questions directly on our hospital WhatsApp chat.
+            From 24/7 emergency medicine to specialized ENT, Dental, and multi-specialty clinics, our experienced clinicians bring clinical excellence together with human warmth. Book visits or ask questions directly on our hospital WhatsApp chat.
           </p>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#appointment">
@@ -122,13 +164,13 @@
               <span class="hero__trust-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </span>
-              <span>Accredited Hospital</span>
+              <span>ENT &amp; Dental Excellence</span>
             </div>
             <div class="hero__trust-item">
               <span class="hero__trust-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </span>
-              <span>24/7 Emergency Unit</span>
+              <span>Open 24/7 Emergency</span>
             </div>
             <div class="hero__trust-item">
               <span class="hero__trust-icon" aria-hidden="true">
@@ -141,7 +183,7 @@
 
         <div class="hero__visual">
           <div class="hero__media">
-            <img src="assets/hero-hospital.jpg" alt="Sunlit modern glass entrance and landscaped courtyard of Aurist Health Care" />
+            <img src="assets/hero-hospital.jpg" alt="Modern exterior building of Aurist Health Care with prominent signage and emergency bay" width="1408" height="768" fetchpriority="high" />
             <div class="hero__status-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
               <span>ER Wait: ~15 min</span>
@@ -177,8 +219,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
           <div>
-            <h2 class="quick-card__title">Find a Doctor</h2>
-            <p class="quick-card__sub">Search specialists by department or language.</p>
+            <h2 class="quick-card__title">Find a Specialist</h2>
+            <p class="quick-card__sub">Search UITH &amp; KWASUTH consultants by specialty.</p>
           </div>
         </a>
         <a class="quick-card quick-card--emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">
@@ -210,18 +252,20 @@
             <span class="eyebrow">Departments &amp; Services</span>
             <h2 class="section-title">Comprehensive care under one roof</h2>
             <p class="section-desc">
-              Explore our specialized departments, services, and floor locations. Book directly or send a department question straight to our hospital WhatsApp chat.
+              Explore our 10 specialized departments at Gaa-Odota, Ilorin — open 24 hours a day. Book directly or send a department question straight to our hospital WhatsApp chat.
             </p>
           </div>
           <a class="btn btn--outline" href="#appointment">Request Any Specialty</a>
         </div>
 
         <div class="filter-bar">
-          <div class="filter-pills" role="tablist" aria-label="Filter departments by category" id="deptFilters">
-            <button class="filter-pill is-active" type="button" data-dept-filter="all" role="tab" aria-selected="true">All Departments</button>
-            <button class="filter-pill" type="button" data-dept-filter="core" role="tab" aria-selected="false">Core Care</button>
-            <button class="filter-pill" type="button" data-dept-filter="specialty" role="tab" aria-selected="false">Specialty Clinics</button>
-            <button class="filter-pill" type="button" data-dept-filter="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+          <div class="filter-pills-wrap">
+            <div class="filter-pills" role="tablist" aria-label="Filter departments by category" id="deptFilters">
+              <button class="filter-pill is-active" type="button" data-dept-filter="all" role="tab" aria-selected="true">All Departments (10)</button>
+              <button class="filter-pill" type="button" data-dept-filter="specialty" role="tab" aria-selected="false">Specialty &amp; Surgical</button>
+              <button class="filter-pill" type="button" data-dept-filter="core" role="tab" aria-selected="false">Core Care</button>
+              <button class="filter-pill" type="button" data-dept-filter="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+            </div>
           </div>
         </div>
 
@@ -236,11 +280,11 @@
       <div class="container about-grid">
         <div class="about__media reveal">
           <div class="about__img-wrap">
-            <img src="assets/facility-care.jpg" alt="Modern sterile surgical operating theatre at Aurist Health Care with overhead LED surgical lamps and monitoring equipment" loading="lazy" />
+            <img src="assets/facility-care.jpg" alt="Modern sterile surgical operating theatre at Aurist Health Care with overhead LED surgical lamps and monitoring equipment" width="1200" height="896" loading="lazy" />
           </div>
           <div class="about__secondary-card">
             <div class="about__team-thumb">
-              <img src="assets/medical-team.jpg" alt="Physicians consulting warmly in a bright hospital corridor" loading="lazy" />
+              <img src="assets/medical-team.jpg" alt="Physicians consulting warmly in a bright hospital corridor" width="1408" height="768" loading="lazy" />
             </div>
             <div>
               <strong>Collaborative physician teams</strong>
@@ -253,7 +297,7 @@
           <span class="eyebrow">Patient-Centered Philosophy</span>
           <h2 class="section-title">Modern clinical standards, deeply personal care</h2>
           <p class="section-desc">
-            Since <span data-config="establishedYear">2012</span>, <span data-config="name">Aurist Health Care</span> has combined advanced diagnostic medicine with calm, transparent communication. Whether you are visiting for a routine physical, ENT or dental care, or urgent treatment, our team is reachable in person, by phone, or directly on WhatsApp.
+            Since <span data-config="establishedYear">2012</span>, <span data-config="name">Aurist Health Care</span> has combined advanced diagnostic medicine with calm, transparent communication. Whether you are visiting for a routine physical, ENT or dental care, surgery, or urgent treatment, our team is reachable 24/7 in person, by phone, or directly on WhatsApp.
           </p>
 
           <div class="stats-row" id="statsRow">
@@ -276,23 +320,58 @@
             <span class="eyebrow">Medical Team</span>
             <h2 class="section-title">Find the right specialist</h2>
             <p class="section-desc">
-              Search by doctor name, specialty, clinical focus, or spoken language — then request an appointment or send a question via WhatsApp.
+              Search by consultant name, specialty, institution (UITH or KWASUTH), rank, or spoken language — then request an appointment or send a question via WhatsApp.
             </p>
+          </div>
+          <div class="institution-switch" role="group" aria-label="Filter specialists by institution" id="institutionFilters">
+            <button class="inst-btn is-active" type="button" data-inst-filter="all" aria-pressed="true">All</button>
+            <button class="inst-btn" type="button" data-inst-filter="UITH" aria-pressed="false">UITH</button>
+            <button class="inst-btn" type="button" data-inst-filter="KWASUTH" aria-pressed="false">KWASUTH</button>
           </div>
         </div>
 
         <div class="filter-bar">
-          <div class="filter-pills" id="doctorFilters" aria-label="Filter doctors by department">
-            <!-- Populated dynamically -->
+          <div class="filter-pills-wrap">
+            <div class="filter-pills" id="doctorFilters" role="tablist" aria-label="Filter doctors by department">
+              <!-- Populated dynamically -->
+            </div>
           </div>
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="doctorSearch" placeholder="Search doctor, specialty, language…" aria-label="Search doctors" />
+            <input type="search" id="doctorSearch" placeholder="Search doctor, specialty, UITH, KWASUTH…" aria-label="Search doctors" />
+            <button class="search-box__clear" id="doctorSearchClear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
         </div>
 
+        <div class="results-meta" id="doctorsCount" aria-live="polite"></div>
+
         <div class="doctors-grid" id="doctorsGrid" aria-live="polite">
           <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HMO, Insurance & Payment Options Section -->
+    <section class="section section--surface" id="insurance">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Insurance &amp; Billing</span>
+            <h2 class="section-title">Flexible HMO, NHIA &amp; payment options</h2>
+            <p class="section-desc">
+              We aim to keep quality healthcare clear and accessible. Verify your HMO eligibility or request an estimate before your visit directly on WhatsApp.
+            </p>
+          </div>
+          <a class="btn btn--whatsapp" data-wa-link="Hello Aurist Health Care, I would like to verify my HMO / insurance coverage before my visit." href="#contact" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+            <span>Verify Your HMO on WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="hmo-grid" id="hmoGrid">
+          <!-- Populated dynamically from js/config.js -->
         </div>
       </div>
     </section>
@@ -311,8 +390,8 @@
             <li>
               <span class="step-num">1</span>
               <div>
-                <strong>Choose department &amp; preferred doctor</strong>
-                <span>Pick the clinic, visit type, date, and time window that fits your schedule.</span>
+                <strong>Choose department &amp; preferred specialist</strong>
+                <span>Pick the clinic, visit type, date, and 24/7 time window that fits your schedule.</span>
               </div>
             </li>
             <li>
@@ -331,13 +410,26 @@
             </li>
           </ol>
 
+          <details class="prep-checklist">
+            <summary>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>What to bring to your appointment</span>
+            </summary>
+            <ul>
+              <li>A valid form of identification (National ID, voter's card, or driver's license).</li>
+              <li>Your HMO / NHIA card or enrollee number, if using health insurance.</li>
+              <li>Previous prescriptions, lab results, audiograms, or scans related to your visit.</li>
+              <li>If scheduled for fasting blood tests, please fast 8–12 hours (water is permitted).</li>
+            </ul>
+          </details>
+
           <div class="wa-feature-box">
             <div class="wa-feature-box__head">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
               <span>Linked directly to <span data-config="whatsappDisplay">09017574187</span></span>
             </div>
             <p>
-              Prefer not to fill out a form? Tap the WhatsApp button anywhere on the page to message our scheduling team directly with your preferred date and department.
+              Prefer not to fill out a form? Tap WhatsApp anywhere on the page to message our scheduling team directly with your preferred date and department.
             </p>
           </div>
         </div>
@@ -350,19 +442,20 @@
             <div class="form-grid">
               <div class="field">
                 <label for="apptName">Full Name <span>*</span></label>
-                <input type="text" id="apptName" name="name" placeholder="e.g., Jordan Taylor" autocomplete="name" required />
+                <input type="text" id="apptName" name="name" placeholder="e.g., Ibrahim Adewale" autocomplete="name" required />
                 <span class="field__error">Please enter your full name.</span>
               </div>
 
               <div class="field">
                 <label for="apptPhone">Phone / WhatsApp Number <span>*</span></label>
-                <input type="tel" id="apptPhone" name="phone" placeholder="e.g., +1 555 234 5678" autocomplete="tel" required />
+                <input type="tel" id="apptPhone" name="phone" placeholder="e.g., 0803 123 4567" autocomplete="tel" required />
                 <span class="field__error">Please enter a valid phone number.</span>
               </div>
 
               <div class="field field--full">
                 <label for="apptEmail">Email Address (optional)</label>
                 <input type="email" id="apptEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                <span class="field__error">Please enter a valid email address or leave this field blank.</span>
               </div>
 
               <div class="field">
@@ -374,7 +467,7 @@
               </div>
 
               <div class="field">
-                <label for="apptDoctor">Preferred Doctor</label>
+                <label for="apptDoctor">Preferred Specialist</label>
                 <select id="apptDoctor" name="doctor">
                   <option value="First Available Specialist">First Available Specialist</option>
                 </select>
@@ -383,16 +476,18 @@
               <div class="field">
                 <label for="apptDate">Preferred Date <span>*</span></label>
                 <input type="date" id="apptDate" name="date" required />
-                <span class="field__error">Please choose a preferred date.</span>
+                <span class="field__error">Please choose today or a future date.</span>
               </div>
 
               <div class="field">
                 <label for="apptTime">Preferred Time Slot <span>*</span></label>
                 <select id="apptTime" name="time" required>
+                  <option value="Earliest Available (24/7)">Earliest Available (24/7)</option>
                   <option value="Morning (8:00 AM – 11:30 AM)">Morning (8:00 AM – 11:30 AM)</option>
                   <option value="Midday (11:30 AM – 2:30 PM)">Midday (11:30 AM – 2:30 PM)</option>
                   <option value="Afternoon (2:30 PM – 5:30 PM)">Afternoon (2:30 PM – 5:30 PM)</option>
-                  <option value="Evening (5:30 PM – 7:00 PM)">Evening (5:30 PM – 7:00 PM)</option>
+                  <option value="Evening (5:30 PM – 8:00 PM)">Evening (5:30 PM – 8:00 PM)</option>
+                  <option value="Night / After-Hours (8:00 PM – 8:00 AM)">Night / After-Hours (8:00 PM – 8:00 AM)</option>
                 </select>
               </div>
 
@@ -415,8 +510,8 @@
               </div>
 
               <div class="field field--full">
-                <label for="apptReason">Reason for Visit / Notes</label>
-                <textarea id="apptReason" name="reason" placeholder="Briefly describe your symptoms, question, or insurance provider…"></textarea>
+                <label for="apptReason">Reason for Visit / HMO Details</label>
+                <textarea id="apptReason" name="reason" placeholder="Briefly describe your symptoms, preferred question, or HMO provider…"></textarea>
               </div>
 
               <div class="field field--full" style="margin-top:6px;">
@@ -436,15 +531,36 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Appointment message ready for WhatsApp
             </h4>
-            <p style="margin:0; font-size:0.86rem; color:#1f5139;">
-              If WhatsApp didn't open automatically, click the button below or copy the message text to paste into the chat.
+            <p style="margin:0; font-size:0.86rem; color:#194d34;">
+              If WhatsApp didn't open automatically, tap below or copy the message text to paste into the chat.
             </p>
             <div class="form-confirmation__preview" id="apptPreviewText"></div>
             <div class="form-confirmation__actions">
               <a class="btn btn--whatsapp btn--sm" id="apptWaRetry" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat</a>
               <button class="btn btn--outline btn--sm" type="button" id="apptCopyBtn">Copy Message</button>
+              <button class="btn btn--outline btn--sm" type="button" id="apptResetBtn">New Request</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Patient Guide</span>
+            <h2 class="section-title">Frequently asked questions</h2>
+            <p class="section-desc">
+              Quick answers about 24/7 care, ENT &amp; dental appointments, HMO verification, and visiting Aurist Health Care in Ilorin.
+            </p>
+          </div>
+          <button class="btn btn--outline" type="button" data-open-wa>Ask a Different Question</button>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Populated dynamically from js/config.js -->
         </div>
       </div>
     </section>
@@ -459,7 +575,7 @@
           </span>
           <h2 class="emergency-banner__title" id="emergency-title">Need urgent medical help right now?</h2>
           <p class="emergency-banner__desc">
-            Our Emergency Department never closes. Ambulance and walk-in bays are open day and night at the North Entrance. For life-threatening emergencies, call immediately rather than waiting for chat.
+            Our Emergency Department at Gaa-Odota, Ilorin never closes. Ambulance and walk-in emergency intake are open 24 hours a day. For life-threatening emergencies, call immediately rather than waiting for chat.
           </p>
         </div>
         <div class="emergency-banner__actions">
@@ -469,14 +585,14 @@
           </a>
           <a class="btn btn--ghost-light" data-config-href="mapsUrl" href="#location" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            <span>Get ER Directions</span>
+            <span>Get Directions to Gaa-Odota</span>
           </a>
-          <p class="emergency-banner__note">For non-emergency urgent questions, message us on WhatsApp.</p>
+          <p class="emergency-banner__note">For non-emergency questions, message us anytime on WhatsApp.</p>
         </div>
       </div>
     </section>
 
-    <!-- Location, Hours & Direct Message Form -->
+    <!-- Location, Hours, Map & Direct Message Form -->
     <section class="section" id="location">
       <div class="container">
         <div class="section-header">
@@ -484,13 +600,13 @@
             <span class="eyebrow">Visit &amp; Contact</span>
             <h2 class="section-title">Location, hours &amp; direct messaging</h2>
             <p class="section-desc">
-              Find our hours, campus access details, or send a quick message directly to our hospital WhatsApp inbox.
+              Find us at Gaa-Odota, Ilorin, explore our 24/7 services, or send a direct message to our hospital WhatsApp inbox.
             </p>
           </div>
         </div>
 
         <div class="contact-layout">
-          <!-- Hours & Campus Access Card -->
+          <!-- Hours, Campus Access & Map Card -->
           <div class="hours-card reveal">
             <h3 class="form-card__title">Hospital Hours (Open 24/7)</h3>
             <p class="form-card__sub" data-config="address">Gaa-Odota, Ilorin, Kwara State, Nigeria</p>
@@ -522,6 +638,18 @@
             <div class="campus-tabs" id="campusTabs" role="tablist" aria-label="Campus access tabs"></div>
             <div class="campus-panel" id="campusPanel" role="tabpanel"></div>
 
+            <!-- Interactive Map Embed -->
+            <div class="map-frame">
+              <iframe
+                id="hospitalMap"
+                title="Map showing Aurist Health Care in Gaa-Odota, Ilorin, Kwara State, Nigeria"
+                src="https://maps.google.com/maps?q=Gaa-Odota,+Ilorin,+Kwara+State,+Nigeria&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
             <div class="direct-contacts">
               <a class="direct-contact-item" data-config-href="mainPhoneHref" href="tel:+2349017574187">
                 <small>Main &amp; Emergency Line</small>
@@ -546,7 +674,7 @@
           <div class="form-card reveal" id="contact">
             <h3 class="form-card__title">Send a Message</h3>
             <p class="form-card__sub">
-              Questions about records, insurance, billing, or care? Every message routes straight to our hospital WhatsApp chat.
+              Questions about ENT/dental visits, HMO coverage, records, or billing? Every message routes straight to our hospital WhatsApp chat.
             </p>
 
             <form id="contactForm" novalidate>
@@ -559,16 +687,17 @@
 
                 <div class="field">
                   <label for="msgPhone">Phone / WhatsApp <span>*</span></label>
-                  <input type="tel" id="msgPhone" name="phone" placeholder="Your number" required />
-                  <span class="field__error">Please enter your phone number.</span>
+                  <input type="tel" id="msgPhone" name="phone" placeholder="e.g., 0803 123 4567" required />
+                  <span class="field__error">Please enter a valid phone number.</span>
                 </div>
 
                 <div class="field field--full">
                   <label for="msgTopic">Topic</label>
                   <select id="msgTopic" name="topic">
                     <option value="General Inquiry">General Inquiry</option>
+                    <option value="ENT / Dental Consultation">ENT / Dental Consultation</option>
                     <option value="Appointment Change / Reschedule">Appointment Change / Reschedule</option>
-                    <option value="Billing & Insurance">Billing &amp; Insurance</option>
+                    <option value="HMO / Insurance & Billing">HMO / Insurance &amp; Billing</option>
                     <option value="Lab & Imaging Results">Lab &amp; Imaging Results</option>
                     <option value="Medical Records">Medical Records</option>
                     <option value="Patient Feedback">Patient Feedback</option>
@@ -602,6 +731,7 @@
               <div class="form-confirmation__actions">
                 <a class="btn btn--whatsapp btn--sm" id="msgWaRetry" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat</a>
                 <button class="btn btn--outline btn--sm" type="button" id="msgCopyBtn">Copy Message</button>
+                <button class="btn btn--outline btn--sm" type="button" id="msgResetBtn">New Message</button>
               </div>
             </div>
           </div>
@@ -616,7 +746,7 @@
       <div class="footer__grid">
         <div>
           <a class="footer__logo-card" href="#top" aria-label="Aurist Health Care home">
-            <img src="assets/aurist-logo.png" alt="Aurist — Ear, Nose, Throat &amp; Dental Care" />
+            <img src="assets/aurist-logo.png" alt="Aurist — Ear, Nose, Throat &amp; Dental Care" width="257" height="163" loading="lazy" />
           </a>
           <p class="footer__mission">
             <strong style="color:#ffffff;" data-config="name">Aurist Health Care</strong> provides calm, evidence-based multi-specialty, ENT, and dental care 24 hours a day — in person, by phone, and on WhatsApp.
@@ -628,10 +758,11 @@
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#departments">Departments &amp; Services</a></li>
-            <li><a href="#doctors">Find a Doctor</a></li>
+            <li><a href="#doctors">Find a Specialist</a></li>
+            <li><a href="#insurance">HMO &amp; Payment Options</a></li>
             <li><a href="#appointment">Book Appointment</a></li>
-            <li><a href="#about">About Our Hospital</a></li>
-            <li><a href="#location">Hours &amp; Location</a></li>
+            <li><a href="#faq">Patient FAQ</a></li>
+            <li><a href="#location">Hours &amp; Map</a></li>
           </ul>
         </div>
 
@@ -650,18 +781,39 @@
             <li><a data-wa-link="Hello Aurist Health Care Desk, I have a question." href="#contact" target="_blank" rel="noopener noreferrer">WhatsApp: <span data-config="whatsappDisplay">09017574187</span></a></li>
             <li><a id="footerEmailLink" href="mailto:ibrahim.m@auristhealthcare.com" data-config="email">ibrahim.m@auristhealthcare.com</a></li>
             <li><a id="footerSecondaryEmailLink" href="mailto:auristltd@gmail.com" data-config="secondaryEmail">auristltd@gmail.com</a></li>
-            <li style="color:rgba(255,255,255,0.62);" data-config="address">Gaa-Odota, Ilorin, Kwara State, Nigeria</li>
-            <li style="color:rgba(255,255,255,0.72); font-weight:600;">Open 24 Hours (24/7)</li>
+            <li style="color:rgba(255,255,255,0.68);" data-config="address">Gaa-Odota, Ilorin, Kwara State, Nigeria</li>
+            <li style="color:rgba(255,255,255,0.82); font-weight:600;">Open 24 Hours (24/7)</li>
           </ul>
         </div>
       </div>
 
       <div class="footer__bottom">
         <span>© <span id="currentYear">2026</span> <span data-config="name">Aurist Health Care</span>. All rights reserved.</span>
-        <span>Update hospital details &amp; WhatsApp number in <code>js/config.js</code></span>
+        <span>24/7 Emergency Line: <strong data-config="emergencyPhone">09017574187</strong> · Gaa-Odota, Ilorin, Kwara State</span>
       </div>
     </div>
   </footer>
+
+  <!-- Sticky Mobile Quick-Action Bottom Bar (visible on phones <= 640px) -->
+  <nav class="mobile-bar" aria-label="Mobile quick actions">
+    <a class="mobile-bar__item mobile-bar__item--emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 9.81a2 2 0 0 1 2-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M12 2v4M10 4h4"/></svg>
+      <span>Call 24/7</span>
+    </a>
+    <a class="mobile-bar__item mobile-bar__item--book" href="#appointment">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Book Visit</span>
+    </a>
+    <button class="mobile-bar__item mobile-bar__item--wa" type="button" data-open-wa>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+      <span>WhatsApp</span>
+    </button>
+  </nav>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <!-- Floating WhatsApp Quick-Chat Widget -->
   <div class="wa-widget" id="waWidget">
@@ -684,7 +836,7 @@
       <div class="wa-drawer__body" id="waThread" aria-live="polite">
         <div class="wa-bubble wa-bubble--in">
           Hello! Welcome to <strong data-config="name">Aurist Health Care</strong>. Choose a topic below or type your message — it will open directly in our hospital WhatsApp chat.
-          <span class="wa-bubble__meta">Care Desk · Online</span>
+          <span class="wa-bubble__meta">Care Desk · Online 24/7</span>
         </div>
       </div>
 

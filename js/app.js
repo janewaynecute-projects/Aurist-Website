@@ -8,16 +8,18 @@
   const CONFIG = window.HOSPITAL_CONFIG;
   const waUrl = window.buildWhatsAppUrl;
 
-  // Clean inline SVG icon library for departments
+  // Bespoke inline SVG icon library for all 10 departments
   const DEPT_ICONS = {
+    ent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>',
+    dental: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5C5 3.5 3.5 5.5 3.5 8c0 3 1.4 5 2 8 .4 2 .8 4.5 2.2 4.5 1.3 0 1.6-2.5 2.5-4.3.5-1 1.2-1.2 1.8-1.2s1.3.2 1.8 1.2c.9 1.8 1.2 4.3 2.5 4.3 1.4 0 1.8-2.5 2.2-4.5.6-3 2-5 2-8 0-2.5-1.5-4.5-3.5-4.5-1.6 0-2.8.9-5 .9S8.6 3.5 7 3.5Z"/></svg>',
     cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
     stethoscope: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
     child: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>',
-    bone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>',
     maternity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/><circle cx="12" cy="12" r="1.4"/></svg>',
-    brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>',
+    surgery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 8 21H3v-5L14.5 4.5Z"/><path d="m12 7 5 5"/><path d="M3 21h18"/></svg>',
     scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h2l2-4 2 8 2-4h2"/></svg>',
+    pharmacy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
   };
 
   function getByPath(obj, path) {
@@ -31,6 +33,17 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  function toIsoDate(dt) {
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, "0");
+    const day = String(dt.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
   }
 
   let toastTimer = null;
@@ -70,9 +83,9 @@
     document.body.removeChild(ta);
   }
 
-  // 1. Hydrate config-driven text & links across the document
+  // 1. Hydrate config-driven text, links, stats, HMO cards, FAQ & map
   function hydrateConfig() {
-    document.title = `${CONFIG.name} — Multi-Specialty Hospital & 24/7 Care`;
+    document.title = `${CONFIG.name} — ${CONFIG.tagline} (24/7)`;
 
     document.querySelectorAll("[data-config]").forEach((el) => {
       const val = getByPath(CONFIG, el.dataset.config);
@@ -98,6 +111,11 @@
     if (footerEmailLink) footerEmailLink.setAttribute("href", `mailto:${CONFIG.email}`);
     if (footerSecondaryEmailLink && CONFIG.secondaryEmail) footerSecondaryEmailLink.setAttribute("href", `mailto:${CONFIG.secondaryEmail}`);
 
+    const mapIframe = document.getElementById("hospitalMap");
+    if (mapIframe && CONFIG.mapsEmbedUrl) {
+      mapIframe.setAttribute("src", CONFIG.mapsEmbedUrl);
+    }
+
     const yearEl = document.getElementById("currentYear");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -115,11 +133,45 @@
         .join("");
     }
 
-    // Render footer department links
+    // Render HMO / Insurance cards
+    const hmoGrid = document.getElementById("hmoGrid");
+    if (hmoGrid && CONFIG.hmoOptions) {
+      hmoGrid.innerHTML = CONFIG.hmoOptions
+        .map(
+          (item) => `
+          <article class="hmo-card">
+            <span class="hmo-card__badge">${escapeHtml(item.badge)}</span>
+            <h3 class="hmo-card__title">${escapeHtml(item.title)}</h3>
+            <p class="hmo-card__desc">${escapeHtml(item.description)}</p>
+          </article>`
+        )
+        .join("");
+    }
+
+    // Render FAQ accordion
+    const faqList = document.getElementById("faqList");
+    if (faqList && CONFIG.faqs) {
+      faqList.innerHTML = CONFIG.faqs
+        .map(
+          (item, i) => `
+          <details class="faq-item"${i === 0 ? " open" : ""}>
+            <summary class="faq-item__q">
+              <span>${escapeHtml(item.question)}</span>
+              <span class="faq-item__chev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="faq-item__a">${escapeHtml(item.answer)}</div>
+          </details>`
+        )
+        .join("");
+    }
+
+    // Render footer department links (highlight signature ENT, Dental, Emergency, Surgery, Pediatrics)
     const footerDepts = document.getElementById("footerDeptLinks");
     if (footerDepts) {
       footerDepts.innerHTML = CONFIG.departments
-        .slice(0, 5)
+        .slice(0, 6)
         .map(
           (d) => `<li><a href="#appointment" data-select-dept="${escapeHtml(d.id)}">${escapeHtml(d.name)}</a></li>`
         )
@@ -127,31 +179,82 @@
     }
   }
 
-  // 2. Sticky header scroll shadow + mobile drawer toggle
+  // 2. Sticky header scroll shadow, active section scroll-spy, mobile drawer & back-to-top
   function initNavigation() {
     const header = document.getElementById("header");
     const toggle = document.getElementById("menuToggle");
     const drawer = document.getElementById("mobileDrawer");
+    const backToTop = document.getElementById("backToTop");
+    const navLinks = Array.from(document.querySelectorAll(".nav__link"));
+
+    function setMenuOpen(open) {
+      if (!drawer || !toggle) return;
+      drawer.classList.toggle("is-open", open);
+      toggle.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
 
     window.addEventListener(
       "scroll",
       () => {
-        if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+        const y = window.scrollY;
+        if (header) header.classList.toggle("is-scrolled", y > 12);
+        if (backToTop) backToTop.classList.toggle("is-visible", y > 520);
       },
       { passive: true }
     );
 
+    if (backToTop) {
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Scroll-spy for desktop navigation links
+    if (navLinks.length && "IntersectionObserver" in window) {
+      const sectionIds = navLinks
+        .map((a) => (a.getAttribute("href") || "").replace(/^#/, ""))
+        .filter(Boolean);
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+      );
+
+      sections.forEach((sec) => spy.observe(sec));
+    }
+
     if (toggle && drawer) {
-      toggle.addEventListener("click", () => {
-        const open = drawer.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", String(open));
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMenuOpen(!drawer.classList.contains("is-open"));
       });
 
       drawer.querySelectorAll("a, button").forEach((item) => {
-        item.addEventListener("click", () => {
-          drawer.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        });
+        item.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (drawer.classList.contains("is-open") && !drawer.contains(e.target) && !toggle.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setMenuOpen(false);
+          toggle.focus();
+        }
       });
     }
   }
@@ -211,14 +314,18 @@
     render("all");
   }
 
-  // 4. Doctor directory with live search & department filter pills
+  // 4. Doctor directory with specialty filters, institution toggle, search & results counter
   function initDoctors() {
     const grid = document.getElementById("doctorsGrid");
     const filterWrap = document.getElementById("doctorFilters");
+    const instWrap = document.getElementById("institutionFilters");
     const searchInput = document.getElementById("doctorSearch");
+    const searchClear = document.getElementById("doctorSearchClear");
+    const countEl = document.getElementById("doctorsCount");
     if (!grid || !filterWrap || !searchInput) return;
 
     let activeDept = "all";
+    let activeInst = "all";
     let query = "";
 
     const doctorDeptIds = Array.from(new Set(CONFIG.doctors.map((doc) => doc.departmentId)));
@@ -226,27 +333,51 @@
       { id: "all", label: "All Specialists" },
       ...doctorDeptIds.map((id) => {
         const dept = CONFIG.departments.find((d) => d.id === id);
-        return { id, label: dept ? dept.name.split(" & ")[0] : id };
+        return { id, label: dept ? dept.shortLabel || dept.name : id };
       }),
     ];
 
     filterWrap.innerHTML = pills
       .map(
         (p, idx) =>
-          `<button class="filter-pill${idx === 0 ? " is-active" : ""}" type="button" data-doc-filter="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
+          `<button class="filter-pill${idx === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${idx === 0}" data-doc-filter="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
       )
       .join("");
+
+    function resetAll() {
+      activeDept = "all";
+      activeInst = "all";
+      query = "";
+      searchInput.value = "";
+      if (searchClear) searchClear.hidden = true;
+      filterWrap.querySelectorAll(".filter-pill").forEach((b) => {
+        const active = b.dataset.docFilter === "all";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (instWrap) {
+        instWrap.querySelectorAll(".inst-btn").forEach((b) => {
+          const active = b.dataset.instFilter === "all";
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      }
+      render();
+    }
 
     function render() {
       const q = query.trim().toLowerCase();
       const filtered = CONFIG.doctors.filter((doc) => {
         const matchDept = activeDept === "all" || doc.departmentId === activeDept;
-        if (!matchDept) return false;
+        const matchInst = activeInst === "all" || doc.credentials === activeInst;
+        if (!matchDept || !matchInst) return false;
         if (!q) return true;
         const haystack = [
           doc.name,
+          doc.credentials,
           doc.role,
           doc.departmentName,
+          doc.experience,
           doc.bio,
           doc.education,
           doc.languages.join(" "),
@@ -256,25 +387,23 @@
         return haystack.includes(q);
       });
 
+      if (countEl) {
+        const total = CONFIG.doctors.length;
+        countEl.textContent =
+          filtered.length === total
+            ? `Showing all ${total} listed specialists (UITH & KWASUTH)`
+            : `Showing ${filtered.length} of ${total} specialists`;
+      }
+
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
             <h3>No specialists match your search</h3>
-            <p>Try a different name, specialty, or language — or ask our care desk to match you with a doctor.</p>
+            <p>Try a different name, specialty, institution (UITH or KWASUTH), or language — or ask our care desk to match you with a consultant.</p>
             <button class="btn btn--outline btn--sm" type="button" id="resetDoctorFilters">Reset Filters</button>
           </div>`;
         const resetBtn = document.getElementById("resetDoctorFilters");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
-            activeDept = "all";
-            query = "";
-            searchInput.value = "";
-            filterWrap.querySelectorAll(".filter-pill").forEach((b) => {
-              b.classList.toggle("is-active", b.dataset.docFilter === "all");
-            });
-            render();
-          });
-        }
+        if (resetBtn) resetBtn.addEventListener("click", resetAll);
         return;
       }
 
@@ -326,20 +455,47 @@
       if (!btn) return;
       activeDept = btn.dataset.docFilter;
       filterWrap.querySelectorAll(".filter-pill").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
       });
       render();
     });
 
+    if (instWrap) {
+      instWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-inst-filter]");
+        if (!btn) return;
+        activeInst = btn.dataset.instFilter;
+        instWrap.querySelectorAll(".inst-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        render();
+      });
+    }
+
     searchInput.addEventListener("input", (e) => {
       query = e.target.value;
+      if (searchClear) searchClear.hidden = !query;
       render();
     });
+
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        query = "";
+        searchInput.value = "";
+        searchClear.hidden = true;
+        searchInput.focus();
+        render();
+      });
+    }
 
     render();
   }
 
-  // 5. Appointment booking form (synced dropdowns + WhatsApp dispatch)
+  // 5. Appointment booking form (synced dropdowns, strict validation & WhatsApp dispatch)
   function initAppointmentForm() {
     const form = document.getElementById("appointmentForm");
     const deptSelect = document.getElementById("apptDept");
@@ -349,6 +505,7 @@
     const previewText = document.getElementById("apptPreviewText");
     const retryLink = document.getElementById("apptWaRetry");
     const copyBtn = document.getElementById("apptCopyBtn");
+    const resetBtn = document.getElementById("apptResetBtn");
     if (!form || !deptSelect || !docSelect || !dateInput) return;
 
     let lastMessage = "";
@@ -375,7 +532,7 @@
       docs.forEach((d) => {
         const opt = document.createElement("option");
         opt.value = d.name;
-        opt.textContent = `${d.name} (${d.role})`;
+        opt.textContent = `${d.name} (${d.credentials})`;
         opt.dataset.docId = d.id;
         if (preferredDoctorId && d.id === preferredDoctorId) opt.selected = true;
         docSelect.appendChild(opt);
@@ -385,18 +542,14 @@
     syncDoctors("");
     deptSelect.addEventListener("change", () => syncDoctors(deptSelect.value));
 
-    // Set min date to today and default to tomorrow
-    const today = new Date();
-    const toIso = (dt) => {
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, "0");
-      const day = String(dt.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    };
-    const tomorrow = new Date(today);
-    tomorrow.setDate(today.getDate() + 1);
-    dateInput.min = toIso(today);
-    dateInput.value = toIso(tomorrow);
+    function setDefaultDate() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      dateInput.min = toIsoDate(today);
+      dateInput.value = toIsoDate(tomorrow);
+    }
+    setDefaultDate();
 
     // Pre-fill hooks from department / doctor cards & footer links
     document.addEventListener("click", (e) => {
@@ -441,6 +594,7 @@
       const timeEl = document.getElementById("apptTime");
       const reasonEl = document.getElementById("apptReason");
       const visitType = (form.querySelector('input[name="visitType"]:checked') || {}).value || "In-Person Visit";
+      const todayIso = toIsoDate(new Date());
 
       if (!nameEl.value.trim()) {
         nameEl.closest(".field").classList.add("has-error");
@@ -450,17 +604,23 @@
         phoneEl.closest(".field").classList.add("has-error");
         valid = false;
       }
+      if (emailEl.value.trim() && !isValidEmail(emailEl.value.trim())) {
+        emailEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
       if (!deptSelect.value) {
         deptSelect.closest(".field").classList.add("has-error");
         valid = false;
       }
-      if (!dateInput.value) {
+      if (!dateInput.value || dateInput.value < todayIso) {
         dateInput.closest(".field").classList.add("has-error");
         valid = false;
       }
 
       if (!valid) {
-        showToast("Please complete the highlighted required fields.");
+        showToast("Please fix the highlighted fields before sending.");
+        const firstErr = form.querySelector(".field.has-error input, .field.has-error select, .field.has-error textarea");
+        if (firstErr) firstErr.focus();
         return;
       }
 
@@ -474,11 +634,11 @@
         `• Phone / WhatsApp: ${phoneEl.value.trim()}`,
         emailEl.value.trim() ? `• Email: ${emailEl.value.trim()}` : null,
         `• Department: ${deptName}`,
-        `• Preferred Doctor: ${docSelect.value}`,
+        `• Preferred Specialist: ${docSelect.value}`,
         `• Visit Type: ${visitType}`,
         `• Preferred Date: ${dateInput.value}`,
         `• Time Window: ${timeEl.value}`,
-        reasonEl.value.trim() ? `• Notes / Reason: ${reasonEl.value.trim()}` : null,
+        reasonEl.value.trim() ? `• Notes / HMO: ${reasonEl.value.trim()}` : null,
       ].filter((line) => line !== null);
 
       lastMessage = lines.join("\n");
@@ -495,6 +655,16 @@
 
     if (copyBtn) {
       copyBtn.addEventListener("click", () => copyText(lastMessage, "Appointment message copied!"));
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        syncDoctors("");
+        setDefaultDate();
+        confirmation.classList.remove("is-visible");
+        document.getElementById("apptName").focus();
+      });
     }
   }
 
@@ -517,7 +687,7 @@
         <ul>${item.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
         <div class="campus-panel__foot">
           <span>${escapeHtml(item.hours)}</span>
-          <a href="${escapeHtml(CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">View Map →</a>
+          <a href="${escapeHtml(CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open Google Maps →</a>
         </div>`;
     }
 
@@ -543,6 +713,7 @@
     const previewText = document.getElementById("msgPreviewText");
     const retryLink = document.getElementById("msgWaRetry");
     const copyBtn = document.getElementById("msgCopyBtn");
+    const resetBtn = document.getElementById("msgResetBtn");
     if (!form) return;
 
     let lastMsg = "";
@@ -575,6 +746,8 @@
 
       if (!valid) {
         showToast("Please fill in your name, phone number, and message.");
+        const firstErr = form.querySelector(".field.has-error input, .field.has-error textarea");
+        if (firstErr) firstErr.focus();
         return;
       }
 
@@ -600,6 +773,14 @@
 
     if (copyBtn) {
       copyBtn.addEventListener("click", () => copyText(lastMsg, "Message copied!"));
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        confirmation.classList.remove("is-visible");
+        document.getElementById("msgName").focus();
+      });
     }
   }
 
@@ -632,17 +813,10 @@
       bubble.className = `wa-bubble ${isOutgoing ? "wa-bubble--out" : "wa-bubble--in"}`;
       bubble.textContent = text;
 
-      if (!isOutgoing) {
-        const meta = document.createElement("span");
-        meta.className = "wa-bubble__meta";
-        meta.textContent = `Care Desk · ${timeStamp()}`;
-        bubble.appendChild(meta);
-      } else {
-        const meta = document.createElement("span");
-        meta.className = "wa-bubble__meta";
-        meta.textContent = `${timeStamp()} · Sent to WhatsApp`;
-        bubble.appendChild(meta);
-      }
+      const meta = document.createElement("span");
+      meta.className = "wa-bubble__meta";
+      meta.textContent = isOutgoing ? `${timeStamp()} · Sent to WhatsApp` : `Care Desk · ${timeStamp()}`;
+      bubble.appendChild(meta);
 
       thread.appendChild(bubble);
       thread.scrollTop = thread.scrollHeight;
@@ -673,7 +847,6 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    // Populate quick topic buttons
     if (quickWrap && CONFIG.whatsappQuickTopics) {
       quickWrap.innerHTML = CONFIG.whatsappQuickTopics
         .map(
@@ -705,7 +878,6 @@
       closeBtn.addEventListener("click", () => setOpen(false));
     }
 
-    // Any element with [data-open-wa] opens the WhatsApp drawer
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-open-wa]")) {
         e.preventDefault();
@@ -713,7 +885,6 @@
       }
     });
 
-    // Close on Escape
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && drawer.classList.contains("is-open")) {
         setOpen(false);
@@ -756,7 +927,7 @@
     window.addEventListener("hashchange", () => setTimeout(revealInOrAboveView, 80));
   }
 
-  // Initialize everything once DOM is ready
+  // Initialize everything
   hydrateConfig();
   initNavigation();
   initDepartments();

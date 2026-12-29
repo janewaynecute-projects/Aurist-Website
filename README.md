@@ -1,43 +1,33 @@
-# Harborview Medical Center Website
+# Aurist Health Care Website
 
-A clean, responsive multi-specialty hospital website built with plain **HTML, CSS, and JavaScript** (no build step required). Every form, quick-chat prompt, and department/doctor inquiry is wired directly to your hospital's **WhatsApp number**.
+A clean, responsive 24/7 multi-specialty, ENT & Dental hospital website for **Aurist Health Care** (`Gaa-Odota, Ilorin, Kwara State, Nigeria`) built with plain **HTML, CSS, and JavaScript** (no build step required). Every form, quick-chat prompt, HMO check, and department/specialist inquiry connects directly to the hospital's **WhatsApp number (`09017574187`)**.
 
-## Quick Start
+## Live Site
 
-1. Open `index.html` directly in any web browser.
-2. Customize your hospital details in **`js/config.js`**.
+- **GitHub Pages:** https://janewaynecute-projects.github.io/Aurist-Website/
+- **Emergency & WhatsApp Care Desk:** `09017574187` (`+234 901 757 4187`)
+- **Official Emails:** `ibrahim.m@auristhealthcare.com`, `auristltd@gmail.com`
+- **Address:** Gaa-Odota, Ilorin, Kwara State, Nigeria (Open 24/7)
 
-## How to Set Your Hospital WhatsApp Number
+## Quick Customization
 
-Open `js/config.js` and edit these lines at the top:
-
-```js
-whatsappNumber: "15550192834",        // Country code + number, DIGITS ONLY (no +, spaces, or dashes)
-whatsappDisplay: "+1 (555) 019-2834", // Friendly display text shown on the page
-```
-
-All of the following automatically update to use your new number:
-- Floating WhatsApp Quick-Chat Widget (bottom-right)
-- Appointment Request Form submission
-- General Contact / Message Form submission
-- Every "WhatsApp" button on department and doctor cards
-- Header, hero, top bar, contact card, and footer WhatsApp links
-
-You can also customize the hospital name, emergency phone number, address, operating hours, departments, doctors, and quick-chat topics in the same `js/config.js` file.
+Edit **`js/config.js`** to update any hospital details in one place:
+- Hospital name, tagline, WhatsApp & emergency phone numbers, emails, and address
+- 10 medical departments & services (including ENT, Dental, Emergency, Surgery & Theatre, Cardiology, Pediatrics, Internal Medicine, Women's Health, Diagnostics, and Pharmacy)
+- Specialist directory (UITH & KWASUTH consultants)
+- HMO/NHIA payment options, Patient FAQs, and WhatsApp quick-chat topics
 
 ## How WhatsApp Delivery Works
 
-Because this is a static website (no backend server), it uses WhatsApp's official click-to-chat URL (`https://wa.me/<number>?text=...`). When a patient submits a form or sends a message in the chat widget:
-- Their structured message is formatted cleanly and opens in WhatsApp or WhatsApp Web addressed to your hospital number.
-- They press **Send** in WhatsApp to deliver it directly to your hospital's WhatsApp chat.
-- A confirmation preview with **Open WhatsApp Chat** and **Copy Message** buttons is also shown in case pop-ups are blocked or WhatsApp isn't open.
-
-> **Tip:** If you later want messages to arrive automatically in your WhatsApp Business inbox *without* the visitor pressing Send in WhatsApp, connect the forms to a small backend server calling the **WhatsApp Business Cloud API**.
+Because this is a static website hosted on GitHub Pages, it uses WhatsApp's official click-to-chat URL (`https://wa.me/2349017574187?text=...`). When a patient submits an appointment request, contact message, or quick-chat prompt:
+1. Their structured message opens directly in WhatsApp or WhatsApp Web addressed to **Aurist Health Care (`09017574187`)**.
+2. They tap **Send** in WhatsApp to deliver it straight to the hospital care desk.
+3. A confirmation preview with **Open WhatsApp Chat**, **Copy Message**, and **New Request** actions is always displayed as a reliable fallback.
 
 ## File Structure
 
-- `index.html` — Main hospital homepage and semantic sections
-- `css/styles.css` — Design system, layout, responsive styles, and WhatsApp chat widget styles
-- `js/config.js` — Single source of truth for hospital details, WhatsApp number, departments, and doctors
-- `js/app.js` — Interactive filtering, search, booking/contact forms, campus tabs, and WhatsApp widget
-- `assets/` — Hospital photography (`hero-hospital.jpg`, `facility-care.jpg`, `medical-team.jpg`)
+- `index.html` — Semantic hospital website markup, Open Graph/WhatsApp preview metadata, and Hospital Schema.org JSON-LD
+- `css/styles.css` — Aurist brand color system, responsive layout (`320px`–`1440px+`), and sticky mobile quick-action bar
+- `js/config.js` — Single source of truth for hospital details, departments, specialists, HMO options, and FAQs
+- `js/app.js` — Interactive filtering, institution & search filters, scroll-spy navigation, form validation, FAQ accordion, and WhatsApp chat widget
+- `assets/` — Official Aurist logos (`aurist-logo.png`, `aurist-emblem.png`) and hospital imagery (`hero-hospital.jpg`, `facility-care.jpg`, `medical-team.jpg`)
