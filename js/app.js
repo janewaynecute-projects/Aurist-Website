@@ -1,0 +1,769 @@
+/**
+ * Aurist Health Care — Interactive Application Script
+ * Zero dependencies. Runs directly from index.html in any modern browser.
+ */
+(function () {
+  "use strict";
+
+  const CONFIG = window.HOSPITAL_CONFIG;
+  const waUrl = window.buildWhatsAppUrl;
+
+  // Clean inline SVG icon library for departments
+  const DEPT_ICONS = {
+    cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    stethoscope: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+    child: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>',
+    bone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>',
+    maternity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/><circle cx="12" cy="12" r="1.4"/></svg>',
+    brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>',
+    scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h2l2-4 2 8 2-4h2"/></svg>',
+  };
+
+  function getByPath(obj, path) {
+    return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-visible"), 3000);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(successMsg || "Message copied to clipboard"),
+        () => fallbackCopy(text, successMsg)
+      );
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg || "Message copied to clipboard");
+    } catch (_) {
+      showToast("Please select and copy the message text manually.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  // 1. Hydrate config-driven text & links across the document
+  function hydrateConfig() {
+    document.title = `${CONFIG.name} — Multi-Specialty Hospital & 24/7 Care`;
+
+    document.querySelectorAll("[data-config]").forEach((el) => {
+      const val = getByPath(CONFIG, el.dataset.config);
+      if (val !== undefined) el.textContent = val;
+    });
+
+    document.querySelectorAll("[data-config-href]").forEach((el) => {
+      const val = getByPath(CONFIG, el.dataset.configHref);
+      if (val) el.setAttribute("href", val);
+    });
+
+    document.querySelectorAll("[data-wa-link]").forEach((el) => {
+      const msg = el.dataset.waLink || `Hello ${CONFIG.shortName} Care Desk, I have a question.`;
+      el.setAttribute("href", waUrl(msg));
+    });
+
+    const emailLink = document.getElementById("emailLink");
+    const secondaryEmailLink = document.getElementById("secondaryEmailLink");
+    const footerEmailLink = document.getElementById("footerEmailLink");
+    const footerSecondaryEmailLink = document.getElementById("footerSecondaryEmailLink");
+    if (emailLink) emailLink.setAttribute("href", `mailto:${CONFIG.email}`);
+    if (secondaryEmailLink && CONFIG.secondaryEmail) secondaryEmailLink.setAttribute("href", `mailto:${CONFIG.secondaryEmail}`);
+    if (footerEmailLink) footerEmailLink.setAttribute("href", `mailto:${CONFIG.email}`);
+    if (footerSecondaryEmailLink && CONFIG.secondaryEmail) footerSecondaryEmailLink.setAttribute("href", `mailto:${CONFIG.secondaryEmail}`);
+
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Render stats
+    const statsRow = document.getElementById("statsRow");
+    if (statsRow) {
+      statsRow.innerHTML = CONFIG.stats
+        .map(
+          (s) => `
+          <div class="stat-box">
+            <div class="stat-box__val">${escapeHtml(s.value)}</div>
+            <div class="stat-box__label">${escapeHtml(s.label)}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    // Render footer department links
+    const footerDepts = document.getElementById("footerDeptLinks");
+    if (footerDepts) {
+      footerDepts.innerHTML = CONFIG.departments
+        .slice(0, 5)
+        .map(
+          (d) => `<li><a href="#appointment" data-select-dept="${escapeHtml(d.id)}">${escapeHtml(d.name)}</a></li>`
+        )
+        .join("");
+    }
+  }
+
+  // 2. Sticky header scroll shadow + mobile drawer toggle
+  function initNavigation() {
+    const header = document.getElementById("header");
+    const toggle = document.getElementById("menuToggle");
+    const drawer = document.getElementById("mobileDrawer");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+      },
+      { passive: true }
+    );
+
+    if (toggle && drawer) {
+      toggle.addEventListener("click", () => {
+        const open = drawer.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      drawer.querySelectorAll("a, button").forEach((item) => {
+        item.addEventListener("click", () => {
+          drawer.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  }
+
+  // 3. Departments directory & filtering
+  function initDepartments() {
+    const grid = document.getElementById("deptGrid");
+    const filters = document.getElementById("deptFilters");
+    if (!grid || !filters) return;
+
+    function render(category) {
+      const list =
+        category === "all"
+          ? CONFIG.departments
+          : CONFIG.departments.filter((d) => d.category === category);
+
+      grid.innerHTML = list
+        .map((d) => {
+          const waInquiry = waUrl(
+            `Hello ${CONFIG.shortName} Care Desk, I have a question about the ${d.name} department.`
+          );
+          return `
+            <article class="dept-card">
+              <div class="dept-card__top">
+                <div class="dept-card__icon" aria-hidden="true">${DEPT_ICONS[d.icon] || DEPT_ICONS.cross}</div>
+                <span class="dept-card__tag">${escapeHtml(d.categoryLabel)}</span>
+              </div>
+              <h3 class="dept-card__title">${escapeHtml(d.name)}</h3>
+              <p class="dept-card__summary">${escapeHtml(d.summary)}</p>
+              <ul class="dept-card__services">
+                ${d.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ul>
+              <div class="dept-card__meta">
+                <span><strong>Location:</strong> ${escapeHtml(d.floor)}</span>
+                <span><strong>Hours:</strong> ${escapeHtml(d.hours)}</span>
+              </div>
+              <div class="dept-card__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-select-dept="${escapeHtml(d.id)}">Book Visit</button>
+                <a class="btn btn--outline btn--sm" href="${waInquiry}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dept-filter]");
+      if (!btn) return;
+      filters.querySelectorAll(".filter-pill").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      render(btn.dataset.deptFilter);
+    });
+
+    render("all");
+  }
+
+  // 4. Doctor directory with live search & department filter pills
+  function initDoctors() {
+    const grid = document.getElementById("doctorsGrid");
+    const filterWrap = document.getElementById("doctorFilters");
+    const searchInput = document.getElementById("doctorSearch");
+    if (!grid || !filterWrap || !searchInput) return;
+
+    let activeDept = "all";
+    let query = "";
+
+    const doctorDeptIds = Array.from(new Set(CONFIG.doctors.map((doc) => doc.departmentId)));
+    const pills = [
+      { id: "all", label: "All Specialists" },
+      ...doctorDeptIds.map((id) => {
+        const dept = CONFIG.departments.find((d) => d.id === id);
+        return { id, label: dept ? dept.name.split(" & ")[0] : id };
+      }),
+    ];
+
+    filterWrap.innerHTML = pills
+      .map(
+        (p, idx) =>
+          `<button class="filter-pill${idx === 0 ? " is-active" : ""}" type="button" data-doc-filter="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
+      )
+      .join("");
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = CONFIG.doctors.filter((doc) => {
+        const matchDept = activeDept === "all" || doc.departmentId === activeDept;
+        if (!matchDept) return false;
+        if (!q) return true;
+        const haystack = [
+          doc.name,
+          doc.role,
+          doc.departmentName,
+          doc.bio,
+          doc.education,
+          doc.languages.join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No specialists match your search</h3>
+            <p>Try a different name, specialty, or language — or ask our care desk to match you with a doctor.</p>
+            <button class="btn btn--outline btn--sm" type="button" id="resetDoctorFilters">Reset Filters</button>
+          </div>`;
+        const resetBtn = document.getElementById("resetDoctorFilters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activeDept = "all";
+            query = "";
+            searchInput.value = "";
+            filterWrap.querySelectorAll(".filter-pill").forEach((b) => {
+              b.classList.toggle("is-active", b.dataset.docFilter === "all");
+            });
+            render();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((doc) => {
+          const waMsg = waUrl(
+            `Hello ${CONFIG.shortName} Care Desk, I would like to request an appointment or ask a question regarding ${doc.name} (${doc.departmentName}).`
+          );
+          return `
+            <article class="doctor-card">
+              <div class="doctor-card__head">
+                <div class="doctor-avatar" style="background:${escapeHtml(doc.accent)}" aria-hidden="true">${escapeHtml(doc.initials)}</div>
+                <div>
+                  <h3 class="doctor-card__name">${escapeHtml(doc.name)}<span class="doctor-card__creds">${escapeHtml(doc.credentials)}</span></h3>
+                  <div class="doctor-card__role">${escapeHtml(doc.role)}</div>
+                  <div class="doctor-card__dept">${escapeHtml(doc.departmentName)}</div>
+                </div>
+              </div>
+              <p class="doctor-card__bio">${escapeHtml(doc.bio)}</p>
+              <div class="doctor-card__facts">
+                <div class="doctor-fact">
+                  <strong>Experience</strong>
+                  <span>${escapeHtml(doc.experience)}</span>
+                </div>
+                <div class="doctor-fact">
+                  <strong>Availability</strong>
+                  <span>${escapeHtml(doc.availability)}</span>
+                </div>
+                <div class="doctor-fact">
+                  <strong>Languages</strong>
+                  <span>${escapeHtml(doc.languages.join(", "))}</span>
+                </div>
+                <div class="doctor-fact">
+                  <strong>Training</strong>
+                  <span>${escapeHtml(doc.education)}</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-book-doctor="${escapeHtml(doc.id)}">Book Visit</button>
+                <a class="btn btn--whatsapp btn--sm" href="${waMsg}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    filterWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-doc-filter]");
+      if (!btn) return;
+      activeDept = btn.dataset.docFilter;
+      filterWrap.querySelectorAll(".filter-pill").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      render();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    render();
+  }
+
+  // 5. Appointment booking form (synced dropdowns + WhatsApp dispatch)
+  function initAppointmentForm() {
+    const form = document.getElementById("appointmentForm");
+    const deptSelect = document.getElementById("apptDept");
+    const docSelect = document.getElementById("apptDoctor");
+    const dateInput = document.getElementById("apptDate");
+    const confirmation = document.getElementById("apptConfirmation");
+    const previewText = document.getElementById("apptPreviewText");
+    const retryLink = document.getElementById("apptWaRetry");
+    const copyBtn = document.getElementById("apptCopyBtn");
+    if (!form || !deptSelect || !docSelect || !dateInput) return;
+
+    let lastMessage = "";
+
+    // Populate departments dropdown
+    CONFIG.departments.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.name;
+      deptSelect.appendChild(opt);
+    });
+
+    function syncDoctors(deptId, preferredDoctorId) {
+      docSelect.innerHTML = "";
+      const anyOpt = document.createElement("option");
+      anyOpt.value = "First Available Specialist";
+      anyOpt.textContent = "First Available Specialist";
+      docSelect.appendChild(anyOpt);
+
+      const docs = deptId
+        ? CONFIG.doctors.filter((d) => d.departmentId === deptId)
+        : CONFIG.doctors;
+
+      docs.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d.name;
+        opt.textContent = `${d.name} (${d.role})`;
+        opt.dataset.docId = d.id;
+        if (preferredDoctorId && d.id === preferredDoctorId) opt.selected = true;
+        docSelect.appendChild(opt);
+      });
+    }
+
+    syncDoctors("");
+    deptSelect.addEventListener("change", () => syncDoctors(deptSelect.value));
+
+    // Set min date to today and default to tomorrow
+    const today = new Date();
+    const toIso = (dt) => {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const day = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    };
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    dateInput.min = toIso(today);
+    dateInput.value = toIso(tomorrow);
+
+    // Pre-fill hooks from department / doctor cards & footer links
+    document.addEventListener("click", (e) => {
+      const deptBtn = e.target.closest("[data-select-dept]");
+      if (deptBtn) {
+        const deptId = deptBtn.dataset.selectDept;
+        deptSelect.value = deptId;
+        syncDoctors(deptId);
+        document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => document.getElementById("apptName").focus({ preventScroll: true }), 450);
+        return;
+      }
+
+      const docBtn = e.target.closest("[data-book-doctor]");
+      if (docBtn) {
+        const doc = CONFIG.doctors.find((d) => d.id === docBtn.dataset.bookDoctor);
+        if (doc) {
+          deptSelect.value = doc.departmentId;
+          syncDoctors(doc.departmentId, doc.id);
+          document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("apptName").focus({ preventScroll: true }), 450);
+        }
+      }
+    });
+
+    function clearFieldError(input) {
+      input.closest(".field")?.classList.remove("has-error");
+    }
+
+    form.querySelectorAll("input, select, textarea").forEach((el) => {
+      el.addEventListener("input", () => clearFieldError(el));
+      el.addEventListener("change", () => clearFieldError(el));
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const nameEl = document.getElementById("apptName");
+      const phoneEl = document.getElementById("apptPhone");
+      const emailEl = document.getElementById("apptEmail");
+      const timeEl = document.getElementById("apptTime");
+      const reasonEl = document.getElementById("apptReason");
+      const visitType = (form.querySelector('input[name="visitType"]:checked') || {}).value || "In-Person Visit";
+
+      if (!nameEl.value.trim()) {
+        nameEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+      if (phoneEl.value.replace(/\D/g, "").length < 7) {
+        phoneEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+      if (!deptSelect.value) {
+        deptSelect.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+      if (!dateInput.value) {
+        dateInput.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+
+      if (!valid) {
+        showToast("Please complete the highlighted required fields.");
+        return;
+      }
+
+      const deptObj = CONFIG.departments.find((d) => d.id === deptSelect.value);
+      const deptName = deptObj ? deptObj.name : deptSelect.value;
+
+      const lines = [
+        `*New Appointment Request — ${CONFIG.name}*`,
+        "",
+        `• Patient Name: ${nameEl.value.trim()}`,
+        `• Phone / WhatsApp: ${phoneEl.value.trim()}`,
+        emailEl.value.trim() ? `• Email: ${emailEl.value.trim()}` : null,
+        `• Department: ${deptName}`,
+        `• Preferred Doctor: ${docSelect.value}`,
+        `• Visit Type: ${visitType}`,
+        `• Preferred Date: ${dateInput.value}`,
+        `• Time Window: ${timeEl.value}`,
+        reasonEl.value.trim() ? `• Notes / Reason: ${reasonEl.value.trim()}` : null,
+      ].filter((line) => line !== null);
+
+      lastMessage = lines.join("\n");
+      const url = waUrl(lastMessage);
+
+      previewText.textContent = lastMessage;
+      retryLink.setAttribute("href", url);
+      confirmation.classList.add("is-visible");
+      confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      showToast("Opening WhatsApp with your appointment request…");
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copyText(lastMessage, "Appointment message copied!"));
+    }
+  }
+
+  // 6. Campus Access Tabs
+  function initCampusTabs() {
+    const tabsEl = document.getElementById("campusTabs");
+    const panelEl = document.getElementById("campusPanel");
+    if (!tabsEl || !panelEl || !CONFIG.campusAccess) return;
+
+    function render(id) {
+      const item = CONFIG.campusAccess.find((c) => c.id === id) || CONFIG.campusAccess[0];
+      tabsEl.querySelectorAll(".campus-tab").forEach((t) => {
+        const active = t.dataset.campusId === item.id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panelEl.innerHTML = `
+        <h4>${escapeHtml(item.title)}</h4>
+        <p>${escapeHtml(item.description)}</p>
+        <ul>${item.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
+        <div class="campus-panel__foot">
+          <span>${escapeHtml(item.hours)}</span>
+          <a href="${escapeHtml(CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">View Map →</a>
+        </div>`;
+    }
+
+    tabsEl.innerHTML = CONFIG.campusAccess
+      .map(
+        (c, i) =>
+          `<button class="campus-tab${i === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${i === 0}" data-campus-id="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+      )
+      .join("");
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-campus-id]");
+      if (btn) render(btn.dataset.campusId);
+    });
+
+    render(CONFIG.campusAccess[0].id);
+  }
+
+  // 7. Contact / Quick Message Form (WhatsApp dispatch)
+  function initContactForm() {
+    const form = document.getElementById("contactForm");
+    const confirmation = document.getElementById("msgConfirmation");
+    const previewText = document.getElementById("msgPreviewText");
+    const retryLink = document.getElementById("msgWaRetry");
+    const copyBtn = document.getElementById("msgCopyBtn");
+    if (!form) return;
+
+    let lastMsg = "";
+
+    form.querySelectorAll("input, select, textarea").forEach((el) => {
+      el.addEventListener("input", () => el.closest(".field")?.classList.remove("has-error"));
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const nameEl = document.getElementById("msgName");
+      const phoneEl = document.getElementById("msgPhone");
+      const topicEl = document.getElementById("msgTopic");
+      const bodyEl = document.getElementById("msgBody");
+
+      if (!nameEl.value.trim()) {
+        nameEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+      if (phoneEl.value.replace(/\D/g, "").length < 7) {
+        phoneEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+      if (!bodyEl.value.trim()) {
+        bodyEl.closest(".field").classList.add("has-error");
+        valid = false;
+      }
+
+      if (!valid) {
+        showToast("Please fill in your name, phone number, and message.");
+        return;
+      }
+
+      lastMsg = [
+        `*Patient Message — ${CONFIG.name}*`,
+        "",
+        `• Name: ${nameEl.value.trim()}`,
+        `• Phone / WhatsApp: ${phoneEl.value.trim()}`,
+        `• Topic: ${topicEl.value}`,
+        "",
+        bodyEl.value.trim(),
+      ].join("\n");
+
+      const url = waUrl(lastMsg);
+      previewText.textContent = lastMsg;
+      retryLink.setAttribute("href", url);
+      confirmation.classList.add("is-visible");
+      confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      showToast("Opening WhatsApp with your message…");
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copyText(lastMsg, "Message copied!"));
+    }
+  }
+
+  // 8. Floating WhatsApp Chat Drawer Widget
+  function initWhatsAppWidget() {
+    const launcher = document.getElementById("waLauncher");
+    const drawer = document.getElementById("waDrawer");
+    const closeBtn = document.getElementById("waCloseBtn");
+    const thread = document.getElementById("waThread");
+    const quickWrap = document.getElementById("waQuickTopics");
+    const chatForm = document.getElementById("waChatForm");
+    const chatInput = document.getElementById("waChatInput");
+    if (!launcher || !drawer || !thread || !chatForm) return;
+
+    function setOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      launcher.setAttribute("aria-expanded", String(open));
+      if (open && chatInput) {
+        setTimeout(() => chatInput.focus(), 120);
+      }
+    }
+
+    function timeStamp() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function appendMessage(text, isOutgoing) {
+      const bubble = document.createElement("div");
+      bubble.className = `wa-bubble ${isOutgoing ? "wa-bubble--out" : "wa-bubble--in"}`;
+      bubble.textContent = text;
+
+      if (!isOutgoing) {
+        const meta = document.createElement("span");
+        meta.className = "wa-bubble__meta";
+        meta.textContent = `Care Desk · ${timeStamp()}`;
+        bubble.appendChild(meta);
+      } else {
+        const meta = document.createElement("span");
+        meta.className = "wa-bubble__meta";
+        meta.textContent = `${timeStamp()} · Sent to WhatsApp`;
+        bubble.appendChild(meta);
+      }
+
+      thread.appendChild(bubble);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function dispatchToWhatsApp(message) {
+      const url = waUrl(message);
+      appendMessage(message, true);
+
+      const reply = document.createElement("div");
+      reply.className = "wa-bubble wa-bubble--in";
+      reply.appendChild(
+        document.createTextNode(
+          `Your message is ready for ${CONFIG.shortName} on WhatsApp (${CONFIG.whatsappDisplay}). Tap below if it didn't open automatically:`
+        )
+      );
+      const link = document.createElement("a");
+      link.className = "wa-bubble__link";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Continue in WhatsApp →";
+      reply.appendChild(document.createElement("br"));
+      reply.appendChild(link);
+      thread.appendChild(reply);
+      thread.scrollTop = thread.scrollHeight;
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Populate quick topic buttons
+    if (quickWrap && CONFIG.whatsappQuickTopics) {
+      quickWrap.innerHTML = CONFIG.whatsappQuickTopics
+        .map(
+          (t, i) => `<button class="wa-quick-btn" type="button" data-quick-idx="${i}">${escapeHtml(t.label)}</button>`
+        )
+        .join("");
+
+      quickWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-quick-idx]");
+        if (!btn) return;
+        const topic = CONFIG.whatsappQuickTopics[Number(btn.dataset.quickIdx)];
+        if (topic) dispatchToWhatsApp(topic.message);
+      });
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      dispatchToWhatsApp(text);
+    });
+
+    launcher.addEventListener("click", () => {
+      setOpen(!drawer.classList.contains("is-open"));
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => setOpen(false));
+    }
+
+    // Any element with [data-open-wa] opens the WhatsApp drawer
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-open-wa]")) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setOpen(false);
+        launcher.focus();
+      }
+    });
+  }
+
+  // 9. Subtle scroll reveal animations
+  function initScrollReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    function revealInOrAboveView() {
+      const triggerY = window.innerHeight + 80;
+      items.forEach((el) => {
+        if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= triggerY) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.03, rootMargin: "0px 0px 40px 0px" }
+    );
+
+    items.forEach((el) => observer.observe(el));
+    revealInOrAboveView();
+    window.addEventListener("hashchange", () => setTimeout(revealInOrAboveView, 80));
+  }
+
+  // Initialize everything once DOM is ready
+  hydrateConfig();
+  initNavigation();
+  initDepartments();
+  initDoctors();
+  initAppointmentForm();
+  initCampusTabs();
+  initContactForm();
+  initWhatsAppWidget();
+  initScrollReveal();
+})();

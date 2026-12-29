@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurist Health Care — Multi-Specialty Hospital, ENT &amp; Dental Care</title>
+  <meta name="description" content="Aurist Health Care offers compassionate multi-specialty healthcare, Ear, Nose, Throat &amp; Dental Care, 24/7 emergency services, and direct WhatsApp appointment booking." />
+  <link rel="icon" type="image/png" href="assets/aurist-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top Emergency Hotline Bar -->
+  <div class="topbar" role="region" aria-label="Emergency contact and hospital hours">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="topbar__emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>24/7 Emergency: <strong data-config="emergencyPhone">09017574187</strong></span>
+        </a>
+        <a class="topbar__item" data-wa-link="Hello Aurist Health Care Desk, I have a question." href="#contact" target="_blank" rel="noopener noreferrer">
+          <span class="pulse-dot pulse-dot--green" aria-hidden="true"></span>
+          <span>WhatsApp Desk: <span data-config="whatsappDisplay">09017574187</span></span>
+        </a>
+      </div>
+      <div class="topbar__right">
+        <a class="topbar__item" href="#location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-config="addressShort">Gaa-Odota, Ilorin, Kwara State</span>
+        </a>
+        <a class="topbar__item" href="#location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Open 24 Hours (24/7)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Aurist Health Care home">
+        <span class="brand__mark brand__mark--logo">
+          <img class="brand__logo-img" src="assets/aurist-emblem.png" alt="Aurist Health Care logo" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" data-config="name">Aurist Health Care</span>
+          <span class="brand__sub" data-config="tagline">Multi-Specialty, ENT &amp; Dental Care</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="#departments">Departments</a>
+        <a class="nav__link" href="#doctors">Doctors</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#location">Hours &amp; Location</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--whatsapp btn--sm" type="button" data-open-wa>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+          <span>WhatsApp</span>
+        </button>
+        <a class="btn btn--primary btn--sm" href="#appointment">Book Appointment</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-drawer__links">
+          <a class="mobile-drawer__link" href="#departments">Departments &amp; Services</a>
+          <a class="mobile-drawer__link" href="#doctors">Find a Doctor</a>
+          <a class="mobile-drawer__link" href="#about">About Our Hospital</a>
+          <a class="mobile-drawer__link" href="#location">Emergency, Hours &amp; Location</a>
+          <a class="mobile-drawer__link" href="#contact">Send a Message</a>
+        </div>
+        <div class="mobile-drawer__actions">
+          <a class="btn btn--primary btn--block" href="#appointment">Book an Appointment</a>
+          <button class="btn btn--whatsapp btn--block" type="button" data-open-wa>Chat on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge">
+            <span class="pulse-dot pulse-dot--green" aria-hidden="true"></span>
+            <span>Trusted Community Care · WhatsApp Desk Online</span>
+          </div>
+          <h1 class="hero__title">
+            Calm, coordinated care for <em>every stage</em> of life.
+          </h1>
+          <p class="hero__lead">
+            From 24/7 emergency medicine to specialized clinics, our board-certified teams bring clinical excellence together with human warmth. Book visits or ask questions directly on our hospital WhatsApp chat.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#appointment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Book an Appointment</span>
+            </a>
+            <button class="btn btn--whatsapp" type="button" data-open-wa>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+              <span>Chat on WhatsApp</span>
+            </button>
+          </div>
+          <div class="hero__trust">
+            <div class="hero__trust-item">
+              <span class="hero__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span>Accredited Hospital</span>
+            </div>
+            <div class="hero__trust-item">
+              <span class="hero__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span>24/7 Emergency Unit</span>
+            </div>
+            <div class="hero__trust-item">
+              <span class="hero__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span>140+ Specialists</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__media">
+            <img src="assets/hero-hospital.jpg" alt="Sunlit modern glass entrance and landscaped courtyard of Aurist Health Care" />
+            <div class="hero__status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>ER Wait: ~15 min</span>
+            </div>
+          </div>
+          <button class="hero__float-card" type="button" data-open-wa>
+            <span class="hero__float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+            </span>
+            <span>
+              <span class="hero__float-title" style="display:block;">Direct WhatsApp Care Desk</span>
+              <span class="hero__float-sub" style="display:block;" data-config="whatsappResponseTime">Usually replies in under 10 minutes</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Action Strip -->
+    <section class="quick-strip" aria-label="Quick patient actions">
+      <div class="container quick-strip__grid">
+        <a class="quick-card" href="#appointment">
+          <span class="quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <div>
+            <h2 class="quick-card__title">Book Appointment</h2>
+            <p class="quick-card__sub">Schedule outpatient or video visits in seconds.</p>
+          </div>
+        </a>
+        <a class="quick-card" href="#doctors">
+          <span class="quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <div>
+            <h2 class="quick-card__title">Find a Doctor</h2>
+            <p class="quick-card__sub">Search specialists by department or language.</p>
+          </div>
+        </a>
+        <a class="quick-card quick-card--emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">
+          <span class="quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 9.81a2 2 0 0 1 2-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M12 2v4M10 4h4"/></svg>
+          </span>
+          <div>
+            <h2 class="quick-card__title">24/7 Emergency</h2>
+            <p class="quick-card__sub">Call <span data-config="emergencyPhone">09017574187</span> anytime.</p>
+          </div>
+        </a>
+        <button class="quick-card quick-card--whatsapp" type="button" data-open-wa>
+          <span class="quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+          </span>
+          <div>
+            <h2 class="quick-card__title">Message on WhatsApp</h2>
+            <p class="quick-card__sub">Chat live with our patient coordination team.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Departments & Medical Services Directory -->
+    <section class="section" id="departments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Departments &amp; Services</span>
+            <h2 class="section-title">Comprehensive care under one roof</h2>
+            <p class="section-desc">
+              Explore our specialized departments, services, and floor locations. Book directly or send a department question straight to our hospital WhatsApp chat.
+            </p>
+          </div>
+          <a class="btn btn--outline" href="#appointment">Request Any Specialty</a>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="tablist" aria-label="Filter departments by category" id="deptFilters">
+            <button class="filter-pill is-active" type="button" data-dept-filter="all" role="tab" aria-selected="true">All Departments</button>
+            <button class="filter-pill" type="button" data-dept-filter="core" role="tab" aria-selected="false">Core Care</button>
+            <button class="filter-pill" type="button" data-dept-filter="specialty" role="tab" aria-selected="false">Specialty Clinics</button>
+            <button class="filter-pill" type="button" data-dept-filter="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+          </div>
+        </div>
+
+        <div class="dept-grid" id="deptGrid" aria-live="polite">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Patient-Centered Care Section -->
+    <section class="section section--surface" id="about">
+      <div class="container about-grid">
+        <div class="about__media reveal">
+          <div class="about__img-wrap">
+            <img src="assets/facility-care.jpg" alt="Bright, calm consultation suite with warm wood accents and natural daylight" loading="lazy" />
+          </div>
+          <div class="about__secondary-card">
+            <div class="about__team-thumb">
+              <img src="assets/medical-team.jpg" alt="Physicians consulting warmly in a bright hospital corridor" loading="lazy" />
+            </div>
+            <div>
+              <strong>Collaborative physician teams</strong>
+              <span>Every care plan connects specialists, nurses, and patient navigators seamlessly.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">Patient-Centered Philosophy</span>
+          <h2 class="section-title">Modern clinical standards, deeply personal care</h2>
+          <p class="section-desc">
+            Since <span data-config="establishedYear">2012</span>, <span data-config="name">Aurist Health Care</span> has combined advanced diagnostic medicine with calm, transparent communication. Whether you are visiting for a routine physical, ENT or dental care, or urgent treatment, our team is reachable in person, by phone, or directly on WhatsApp.
+          </p>
+
+          <div class="stats-row" id="statsRow">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="btn btn--primary" href="#doctors">Meet Our Specialists</a>
+            <button class="btn btn--outline" type="button" data-open-wa>Speak with a Care Coordinator</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor Directory -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Medical Team</span>
+            <h2 class="section-title">Find the right specialist</h2>
+            <p class="section-desc">
+              Search by doctor name, specialty, clinical focus, or spoken language — then request an appointment or send a question via WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="doctorFilters" aria-label="Filter doctors by department">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="doctorSearch" placeholder="Search doctor, specialty, language…" aria-label="Search doctors" />
+          </div>
+        </div>
+
+        <div class="doctors-grid" id="doctorsGrid" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Booking Form Section -->
+    <section class="section section--tint" id="appointment">
+      <div class="container booking-layout">
+        <div class="booking-info reveal">
+          <span class="eyebrow">Appointments</span>
+          <h2 class="section-title">Request your visit in under a minute</h2>
+          <p class="section-desc">
+            Every booking request is formatted cleanly and sent directly to our hospital WhatsApp scheduling desk so our staff can confirm your slot quickly.
+          </p>
+
+          <ol class="booking-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Choose department &amp; preferred doctor</strong>
+                <span>Pick the clinic, visit type, date, and time window that fits your schedule.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Submit to our hospital WhatsApp chat</strong>
+                <span>Your structured request opens right in WhatsApp addressed to our scheduling team.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Receive confirmation &amp; reminders</strong>
+                <span>A care coordinator confirms your exact appointment time and preparation details.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="wa-feature-box">
+            <div class="wa-feature-box__head">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+              <span>Linked directly to <span data-config="whatsappDisplay">09017574187</span></span>
+            </div>
+            <p>
+              Prefer not to fill out a form? Tap the WhatsApp button anywhere on the page to message our scheduling team directly with your preferred date and department.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <h3 class="form-card__title">Appointment Request Form</h3>
+          <p class="form-card__sub">Fields marked with <span style="color:var(--emergency)">*</span> are required.</p>
+
+          <form id="appointmentForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="apptName">Full Name <span>*</span></label>
+                <input type="text" id="apptName" name="name" placeholder="e.g., Jordan Taylor" autocomplete="name" required />
+                <span class="field__error">Please enter your full name.</span>
+              </div>
+
+              <div class="field">
+                <label for="apptPhone">Phone / WhatsApp Number <span>*</span></label>
+                <input type="tel" id="apptPhone" name="phone" placeholder="e.g., +1 555 234 5678" autocomplete="tel" required />
+                <span class="field__error">Please enter a valid phone number.</span>
+              </div>
+
+              <div class="field field--full">
+                <label for="apptEmail">Email Address (optional)</label>
+                <input type="email" id="apptEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+              </div>
+
+              <div class="field">
+                <label for="apptDept">Department <span>*</span></label>
+                <select id="apptDept" name="department" required>
+                  <option value="">Select a department…</option>
+                </select>
+                <span class="field__error">Please select a department.</span>
+              </div>
+
+              <div class="field">
+                <label for="apptDoctor">Preferred Doctor</label>
+                <select id="apptDoctor" name="doctor">
+                  <option value="First Available Specialist">First Available Specialist</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="apptDate">Preferred Date <span>*</span></label>
+                <input type="date" id="apptDate" name="date" required />
+                <span class="field__error">Please choose a preferred date.</span>
+              </div>
+
+              <div class="field">
+                <label for="apptTime">Preferred Time Slot <span>*</span></label>
+                <select id="apptTime" name="time" required>
+                  <option value="Morning (8:00 AM – 11:30 AM)">Morning (8:00 AM – 11:30 AM)</option>
+                  <option value="Midday (11:30 AM – 2:30 PM)">Midday (11:30 AM – 2:30 PM)</option>
+                  <option value="Afternoon (2:30 PM – 5:30 PM)">Afternoon (2:30 PM – 5:30 PM)</option>
+                  <option value="Evening (5:30 PM – 7:00 PM)">Evening (5:30 PM – 7:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label>Visit Type</label>
+                <div class="visit-type-group" role="radiogroup" aria-label="Visit type">
+                  <label class="visit-type-option">
+                    <input type="radio" name="visitType" value="In-Person Visit" checked />
+                    <span>In-Person Visit</span>
+                  </label>
+                  <label class="visit-type-option">
+                    <input type="radio" name="visitType" value="Video Consultation" />
+                    <span>Video Consultation</span>
+                  </label>
+                  <label class="visit-type-option">
+                    <input type="radio" name="visitType" value="Follow-Up Care" />
+                    <span>Follow-Up Care</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field field--full">
+                <label for="apptReason">Reason for Visit / Notes</label>
+                <textarea id="apptReason" name="reason" placeholder="Briefly describe your symptoms, question, or insurance provider…"></textarea>
+              </div>
+
+              <div class="field field--full" style="margin-top:6px;">
+                <button class="btn btn--whatsapp btn--block" type="submit">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+                  <span>Send Appointment Request via WhatsApp</span>
+                </button>
+                <p class="form-submit-note">
+                  Opens WhatsApp with your formatted appointment request addressed to our hospital desk. Press <strong>Send</strong> in WhatsApp to deliver it.
+                </p>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-confirmation" id="apptConfirmation" aria-live="polite">
+            <h4 class="form-confirmation__title">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Appointment message ready for WhatsApp
+            </h4>
+            <p style="margin:0; font-size:0.86rem; color:#1f5139;">
+              If WhatsApp didn't open automatically, click the button below or copy the message text to paste into the chat.
+            </p>
+            <div class="form-confirmation__preview" id="apptPreviewText"></div>
+            <div class="form-confirmation__actions">
+              <a class="btn btn--whatsapp btn--sm" id="apptWaRetry" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat</a>
+              <button class="btn btn--outline btn--sm" type="button" id="apptCopyBtn">Copy Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Hotline Banner -->
+    <section class="emergency-banner" aria-labelledby="emergency-title">
+      <div class="container emergency-banner__inner">
+        <div>
+          <span class="emergency-banner__tag">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            24/7 Emergency &amp; Trauma
+          </span>
+          <h2 class="emergency-banner__title" id="emergency-title">Need urgent medical help right now?</h2>
+          <p class="emergency-banner__desc">
+            Our Emergency Department never closes. Ambulance and walk-in bays are open day and night at the North Entrance. For life-threatening emergencies, call immediately rather than waiting for chat.
+          </p>
+        </div>
+        <div class="emergency-banner__actions">
+          <a class="btn btn--emergency" data-config-href="emergencyPhoneHref" href="tel:+2349017574187">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 9.81a2 2 0 0 1 2-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M12 2v4M10 4h4"/></svg>
+            <span>Call <span data-config="emergencyPhone">09017574187</span></span>
+          </a>
+          <a class="btn btn--ghost-light" data-config-href="mapsUrl" href="#location" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>Get ER Directions</span>
+          </a>
+          <p class="emergency-banner__note">For non-emergency urgent questions, message us on WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location, Hours & Direct Message Form -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Visit &amp; Contact</span>
+            <h2 class="section-title">Location, hours &amp; direct messaging</h2>
+            <p class="section-desc">
+              Find our hours, campus access details, or send a quick message directly to our hospital WhatsApp inbox.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Hours & Campus Access Card -->
+          <div class="hours-card reveal">
+            <h3 class="form-card__title">Hospital Hours (Open 24/7)</h3>
+            <p class="form-card__sub" data-config="address">Gaa-Odota, Ilorin, Kwara State, Nigeria</p>
+
+            <ul class="hours-list">
+              <li class="is-emergency">
+                <strong>Emergency &amp; Trauma</strong>
+                <span data-config="hours.emergency">Open 24 hours, 7 days a week (24/7)</span>
+              </li>
+              <li>
+                <strong>Outpatient &amp; Clinics</strong>
+                <span data-config="hours.outpatient">Open 24 hours, 7 days a week (24/7)</span>
+              </li>
+              <li>
+                <strong>Visiting &amp; Care Support</strong>
+                <span data-config="hours.visiting">Daily — 24/7 Patient &amp; Family Support</span>
+              </li>
+              <li>
+                <strong>Pharmacy</strong>
+                <span data-config="hours.pharmacy">Open 24 hours, 7 days a week (24/7)</span>
+              </li>
+              <li>
+                <strong>Laboratory &amp; Imaging</strong>
+                <span data-config="hours.lab">Open 24 hours, 7 days a week (24/7)</span>
+              </li>
+            </ul>
+
+            <h4 style="margin:0 0 10px; font-size:0.9rem; color:var(--navy);">Campus Access Guide</h4>
+            <div class="campus-tabs" id="campusTabs" role="tablist" aria-label="Campus access tabs"></div>
+            <div class="campus-panel" id="campusPanel" role="tabpanel"></div>
+
+            <div class="direct-contacts">
+              <a class="direct-contact-item" data-config-href="mainPhoneHref" href="tel:+2349017574187">
+                <small>Main &amp; Emergency Line</small>
+                <strong data-config="mainPhone">09017574187</strong>
+              </a>
+              <a class="direct-contact-item" data-wa-link="Hello Aurist Health Care Desk, I would like some assistance." href="#contact" target="_blank" rel="noopener noreferrer">
+                <small>WhatsApp Care Desk</small>
+                <strong data-config="whatsappDisplay">09017574187</strong>
+              </a>
+              <a class="direct-contact-item" id="emailLink" href="mailto:ibrahim.m@auristhealthcare.com">
+                <small>Official Email</small>
+                <strong data-config="email">ibrahim.m@auristhealthcare.com</strong>
+              </a>
+              <a class="direct-contact-item" id="secondaryEmailLink" href="mailto:auristltd@gmail.com">
+                <small>General Email</small>
+                <strong data-config="secondaryEmail">auristltd@gmail.com</strong>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact / Quick Message Form (WhatsApp Linked) -->
+          <div class="form-card reveal" id="contact">
+            <h3 class="form-card__title">Send a Message</h3>
+            <p class="form-card__sub">
+              Questions about records, insurance, billing, or care? Every message routes straight to our hospital WhatsApp chat.
+            </p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="msgName">Your Name <span>*</span></label>
+                  <input type="text" id="msgName" name="name" placeholder="Full name" required />
+                  <span class="field__error">Please enter your name.</span>
+                </div>
+
+                <div class="field">
+                  <label for="msgPhone">Phone / WhatsApp <span>*</span></label>
+                  <input type="tel" id="msgPhone" name="phone" placeholder="Your number" required />
+                  <span class="field__error">Please enter your phone number.</span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="msgTopic">Topic</label>
+                  <select id="msgTopic" name="topic">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Appointment Change / Reschedule">Appointment Change / Reschedule</option>
+                    <option value="Billing & Insurance">Billing &amp; Insurance</option>
+                    <option value="Lab & Imaging Results">Lab &amp; Imaging Results</option>
+                    <option value="Medical Records">Medical Records</option>
+                    <option value="Patient Feedback">Patient Feedback</option>
+                  </select>
+                </div>
+
+                <div class="field field--full">
+                  <label for="msgBody">Your Message <span>*</span></label>
+                  <textarea id="msgBody" name="message" rows="5" placeholder="How can our team help you today?" required></textarea>
+                  <span class="field__error">Please enter a short message.</span>
+                </div>
+
+                <div class="field field--full" style="margin-top:6px;">
+                  <button class="btn btn--whatsapp btn--block" type="submit">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+                    <span>Send Message on WhatsApp</span>
+                  </button>
+                  <p class="form-submit-note">
+                    Please do not share sensitive medical records or emergencies in chat. Call <strong data-config="emergencyPhone">09017574187</strong> for urgent care.
+                  </p>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-confirmation" id="msgConfirmation" aria-live="polite">
+              <h4 class="form-confirmation__title">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Message ready for WhatsApp
+              </h4>
+              <div class="form-confirmation__preview" id="msgPreviewText"></div>
+              <div class="form-confirmation__actions">
+                <a class="btn btn--whatsapp btn--sm" id="msgWaRetry" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat</a>
+                <button class="btn btn--outline btn--sm" type="button" id="msgCopyBtn">Copy Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="footer__logo-card" href="#top" aria-label="Aurist Health Care home">
+            <img src="assets/aurist-logo.png" alt="Aurist — Ear, Nose, Throat &amp; Dental Care" />
+          </a>
+          <p class="footer__mission">
+            <strong style="color:#ffffff;" data-config="name">Aurist Health Care</strong> provides calm, evidence-based multi-specialty, ENT, and dental care 24 hours a day — in person, by phone, and on WhatsApp.
+          </p>
+          <button class="btn btn--whatsapp btn--sm" type="button" data-open-wa>Chat on WhatsApp</button>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#departments">Departments &amp; Services</a></li>
+            <li><a href="#doctors">Find a Doctor</a></li>
+            <li><a href="#appointment">Book Appointment</a></li>
+            <li><a href="#about">About Our Hospital</a></li>
+            <li><a href="#location">Hours &amp; Location</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Key Departments</h4>
+          <ul id="footerDeptLinks">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <div>
+          <h4>Reach Us</h4>
+          <ul>
+            <li><a data-config-href="emergencyPhoneHref" href="tel:+2349017574187">ER: <span data-config="emergencyPhone">09017574187</span></a></li>
+            <li><a data-config-href="mainPhoneHref" href="tel:+2349017574187">Desk: <span data-config="mainPhone">09017574187</span></a></li>
+            <li><a data-wa-link="Hello Aurist Health Care Desk, I have a question." href="#contact" target="_blank" rel="noopener noreferrer">WhatsApp: <span data-config="whatsappDisplay">09017574187</span></a></li>
+            <li><a id="footerEmailLink" href="mailto:ibrahim.m@auristhealthcare.com" data-config="email">ibrahim.m@auristhealthcare.com</a></li>
+            <li><a id="footerSecondaryEmailLink" href="mailto:auristltd@gmail.com" data-config="secondaryEmail">auristltd@gmail.com</a></li>
+            <li style="color:rgba(255,255,255,0.62);" data-config="address">Gaa-Odota, Ilorin, Kwara State, Nigeria</li>
+            <li style="color:rgba(255,255,255,0.72); font-weight:600;">Open 24 Hours (24/7)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="currentYear">2026</span> <span data-config="name">Aurist Health Care</span>. All rights reserved.</span>
+        <span>Update hospital details &amp; WhatsApp number in <code>js/config.js</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick-Chat Widget -->
+  <div class="wa-widget" id="waWidget">
+    <div class="wa-drawer" id="waDrawer" role="dialog" aria-label="Hospital WhatsApp Chat" aria-hidden="true">
+      <div class="wa-drawer__head">
+        <div class="wa-drawer__profile">
+          <div class="wa-drawer__avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+          </div>
+          <div>
+            <div class="wa-drawer__title"><span data-config="shortName">Aurist</span> WhatsApp Desk</div>
+            <div class="wa-drawer__status" data-config="whatsappResponseTime">Usually replies in under 10 minutes</div>
+          </div>
+        </div>
+        <button class="wa-drawer__close" id="waCloseBtn" type="button" aria-label="Close WhatsApp chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="wa-drawer__body" id="waThread" aria-live="polite">
+        <div class="wa-bubble wa-bubble--in">
+          Hello! Welcome to <strong data-config="name">Aurist Health Care</strong>. Choose a topic below or type your message — it will open directly in our hospital WhatsApp chat.
+          <span class="wa-bubble__meta">Care Desk · Online</span>
+        </div>
+      </div>
+
+      <div class="wa-quick" id="waQuickTopics" aria-label="Quick message topics">
+        <!-- Populated dynamically -->
+      </div>
+
+      <form class="wa-drawer__form" id="waChatForm">
+        <input class="wa-drawer__input" id="waChatInput" type="text" placeholder="Type a message to WhatsApp…" autocomplete="off" aria-label="Type your message" />
+        <button class="wa-drawer__send" type="submit" aria-label="Send message via WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+
+      <div class="wa-drawer__foot">
+        Messages open in WhatsApp addressed to <strong data-config="whatsappDisplay">09017574187</strong>
+      </div>
+    </div>
+
+    <button class="wa-launcher" id="waLauncher" type="button" aria-expanded="false" aria-controls="waDrawer" aria-label="Open WhatsApp chat">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm0 18.08a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3 .93.95-2.92-.2-.3a8.15 8.15 0 1 1 6.7 3.61zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.64.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.32.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+      <span class="wa-launcher__label">Chat on WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
